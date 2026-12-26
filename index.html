@@ -3,27 +3,31 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-<title>Indian Telecom Home Broadband Calculator (WL + FWA + UBR)</title>
+<title>Indian Telecom Mobility Calculator (Jio • Airtel • Vi • Govt | CMS &amp; VLR MoM)</title>
 <style>
   :root {
-    --bg: #f1f5f9;
+    --bg: #eef2f7;
     --card: #ffffff;
     --border: #cbd5e1;
     --border-light: #e2e8f0;
     --text: #0f172a;
     --muted: #64748b;
+    --navy-deep: #0b1b3f;
     --navy: #1e3a8a;
+    --royal: #1d4ed8;
+    --crimson: #dc2626;
+    --gold: #f59e0b;
+    --amber-dark: #92400e;
+    --slate-gov: #475569;
     --pan-bg: #dbeafe;
     --sub-bg: #e0ecff;
-    --zone-bg: #fef9c3;
-    --zone-text: #713f12;
+    --zone-bg: #fef3c7;
+    --zone-text: #78350f;
     --top-bg: #dcfce7;
     --top-text: #166534;
     --bot-bg: #fee2e2;
     --bot-text: #991b1b;
-    --accent: #0f766e;
-    --dark-pill: #0f172a;
-    --radius: 12px;
+    --radius: 13px;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
@@ -36,73 +40,105 @@
     line-height: 1.35;
   }
   .container {
-    max-width: 1440px;
+    max-width: 1580px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 11px;
   }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border-light);
+
+  /* Flagship Royal Navy + Gold Header */
+  .hero-card {
+    background: linear-gradient(135deg, #0b1b3f 0%, #172e6b 55%, #1e3a8a 100%);
+    color: #ffffff;
     border-radius: var(--radius);
-    padding: 12px 14px;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    padding: 15px 18px;
+    border-bottom: 4px solid var(--gold);
+    box-shadow: 0 6px 20px rgba(11, 27, 63, 0.22);
   }
-  .header-top {
+  .hero-top {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: flex-start;
     gap: 10px;
   }
-  .title-block h1 {
-    margin: 0;
-    font-size: clamp(16px, 4.2vw, 22px);
-    font-weight: 800;
-    color: var(--text);
-    letter-spacing: -0.02em;
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 6px;
+    align-items: center;
   }
-  .subtitle {
-    margin-top: 4px;
+  .badge-flagship {
+    display: inline-block;
+    background: rgba(245, 158, 11, 0.2);
+    color: #fcd34d;
+    border: 1px solid rgba(245, 158, 11, 0.55);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .badge-base {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .badge-cms { background: rgba(59, 130, 246, 0.28); color: #bfdbfe; border: 1px solid rgba(147, 197, 253, 0.5); }
+  .badge-vlr { background: rgba(220, 38, 38, 0.35); color: #fecaca; border: 1px solid rgba(252, 165, 165, 0.65); }
+
+  .hero-card h1 {
+    margin: 0;
+    font-size: clamp(17px, 4.3vw, 24px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+  .hero-sub {
+    margin-top: 5px;
     font-size: 12px;
-    color: var(--muted);
+    color: #cbd5e1;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
   }
-  .legend-chip {
+  .legend-pill {
     display: inline-flex;
     align-items: center;
     gap: 4px;
+    background: rgba(255,255,255,0.1);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
     font-weight: 600;
-    color: #334155;
+    color: #f8fafc;
   }
-  .swatch {
-    width: 11px;
-    height: 11px;
-    border-radius: 3px;
-    display: inline-block;
-    border: 1px solid rgba(0,0,0,0.12);
-  }
-  .swatch.top { background: var(--top-bg); border-color: #86efac; }
-  .swatch.bot { background: var(--bot-bg); border-color: #fca5a5; }
+  .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .swatch.top { background: #4ade80; }
+  .swatch.bot { background: #f87171; }
 
   .action-bar {
     display: flex;
     flex-wrap: wrap;
     gap: 7px;
-    margin-top: 10px;
+    margin-top: 12px;
   }
   .btn {
     appearance: none;
-    border: 1px solid var(--border);
-    background: #ffffff;
-    color: var(--text);
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: #ffffff;
     font-weight: 700;
     font-size: 12px;
-    padding: 7px 12px;
+    padding: 7px 13px;
     border-radius: 8px;
     cursor: pointer;
     display: inline-flex;
@@ -110,74 +146,91 @@
     gap: 5px;
     transition: all 0.15s ease;
   }
-  .btn:hover { background: #f8fafc; border-color: #94a3b8; }
+  .btn:hover { background: rgba(255,255,255,0.22); }
   .btn:active { transform: scale(0.97); }
-  .btn-primary { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
-  .btn-primary:hover { background: #172554; }
-  .btn-teal { background: #0f766e; color: #fff; border-color: #0f766e; }
-  .btn-teal:hover { background: #115e59; }
-  .btn-inline {
-    padding: 4px 10px;
-    font-size: 11px;
-    margin-left: 8px;
-    background: #1e3a8a;
-    color: #fff;
-    border-color: #1e3a8a;
+  .btn-gold { background: var(--gold); color: #0b1b3f; border-color: var(--gold); }
+  .btn-gold:hover { background: #fbbf24; }
+  .btn-crimson { background: #dc2626; color: #ffffff; border-color: #ef4444; }
+  .btn-crimson:hover { background: #b91c1c; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
   }
 
-  /* Controls Card */
+  /* Controls */
   .controls-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
     gap: 10px;
-    align-items: center;
+    align-items: end;
   }
-  .control-group {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
+  .control-group { display: flex; flex-direction: column; gap: 4px; }
   .control-label {
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
     color: var(--muted);
   }
+  .search-wrap { position: relative; display: flex; align-items: center; }
+  .search-clear {
+    position: absolute;
+    right: 7px;
+    border: none;
+    background: #e2e8f0;
+    color: #334155;
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .search-clear.show { display: flex; }
+
   select.select-input, input.search-input {
     width: 100%;
     padding: 8px 10px;
     border-radius: 8px;
-    border: 1px solid var(--border);
+    border: 1.5px solid var(--border);
     background: #f8fafc;
     color: var(--text);
     font-size: 13px;
     font-weight: 700;
     outline: none;
   }
+  input.search-input { padding-right: 30px; }
   select.select-input:focus, input.search-input:focus {
     border-color: var(--navy);
-    background: #fff;
+    background: #ffffff;
   }
-  .tech-row {
+  select.select-vlr-active {
+    border-color: #dc2626;
+    background: #fef2f2;
+    color: #991b1b;
+  }
+
+  .seg-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
-    margin-top: 10px;
-    padding-top: 10px;
+    margin-top: 11px;
+    padding-top: 11px;
     border-top: 1px solid var(--border-light);
   }
-  .tech-label {
-    font-weight: 800;
-    font-size: 12px;
-    color: var(--text);
-    margin-right: 4px;
-  }
+  .seg-label { font-weight: 800; font-size: 12px; color: var(--navy-deep); margin-right: 4px; }
   .pill {
-    border: 1px solid var(--border);
+    border: 1.5px solid var(--border);
     background: #ffffff;
-    color: #334155;
+    color: #1e293b;
     font-weight: 700;
     font-size: 12px;
     padding: 6px 12px;
@@ -185,90 +238,174 @@
     cursor: pointer;
     transition: all 0.15s ease;
   }
-  .pill:hover { border-color: #64748b; }
+  .pill:hover { border-color: var(--navy); }
   .pill.active {
-    background: var(--dark-pill);
+    background: var(--navy-deep);
     color: #ffffff;
-    border-color: var(--dark-pill);
+    border-color: var(--navy-deep);
+    box-shadow: 0 2px 6px rgba(11, 27, 63, 0.25);
   }
-  .pill-sub {
-    font-size: 10px;
-    font-weight: 500;
-    opacity: 0.8;
-    margin-left: 2px;
-  }
+  .pill.active-gold { background: #92400e; color: #fef3c7; border-color: #92400e; }
+  .pill-sub { font-size: 10px; font-weight: 500; opacity: 0.82; margin-left: 2px; }
 
-  /* KPI Summary Strip */
+  /* 6-Card KPI Strip (Industry + Jio + Airtel + Vi + Govt + Indicator) */
   .kpi-strip {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 8px;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 9px;
   }
   .kpi-box {
     background: #ffffff;
     border: 1px solid var(--border-light);
-    border-radius: 10px;
-    padding: 9px 11px;
-    border-top: 3px solid #cbd5e1;
+    border-radius: 11px;
+    padding: 10px 12px;
+    border-top: 4px solid #cbd5e1;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
   }
-  .kpi-box.kpi-jio { border-top-color: #1e3a8a; }
-  .kpi-box.kpi-pvt { border-top-color: #166534; }
-  .kpi-box.kpi-gov { border-top-color: #991b1b; }
-  .kpi-box.kpi-ind { border-top-color: #4338ca; background: #fafbff; }
+  .kpi-box.kpi-ind { border-top-color: #0b1b3f; background: #f8fafc; }
+  .kpi-box.kpi-jio { border-top-color: #1d4ed8; }
+  .kpi-box.kpi-air { border-top-color: #dc2626; }
+  .kpi-box.kpi-vi  { border-top-color: #f59e0b; }
+  .kpi-box.kpi-gov { border-top-color: #475569; }
+  .kpi-box.kpi-mnp { border-top-color: #0f766e; background: #f0fdfa; }
   .kpi-title {
-    font-size: 10.5px;
-    font-weight: 700;
+    font-size: 10px;
+    font-weight: 800;
     color: var(--muted);
     text-transform: uppercase;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.04em;
   }
   .kpi-val {
     font-size: 17px;
     font-weight: 800;
     margin-top: 2px;
     color: var(--text);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px;
   }
-  .kpi-sub {
+  .kpi-share-tag {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: #0f172a;
+  }
+  .kpi-sub { font-size: 11px; font-weight: 700; margin-top: 3px; }
+  .pos { color: #166534; }
+  .neg { color: #991b1b; }
+  .neu { color: #475569; }
+
+  /* Pie Chart Studio */
+  .charts-card {
+    padding: 13px 15px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  }
+  .charts-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .charts-header h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--navy-deep);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .scope-pill {
     font-size: 11px;
-    font-weight: 700;
-    margin-top: 1px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1e3a8a;
+    border: 1px solid #93c5fd;
   }
-  .pos { color: var(--top-text); }
-  .neg { color: var(--bot-text); }
-  .neu { color: var(--muted); }
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+  }
+  .chart-panel {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .chart-panel-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #1e293b;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .chart-panel-sub { font-size: 10.5px; font-weight: 600; color: var(--muted); }
+  .pie-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .pie-svg-box { width: 158px; height: 158px; flex-shrink: 0; }
+  .pie-legend { flex: 1; min-width: 150px; display: flex; flex-direction: column; gap: 6px; }
+  .leg-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 11.5px;
+    padding: 4px 7px;
+    border-radius: 6px;
+    background: #f8fafc;
+    border: 1px solid #f1f5f9;
+  }
+  .leg-left { display: flex; align-items: center; gap: 6px; font-weight: 700; color: #1e293b; }
+  .leg-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+  .leg-right { text-align: right; font-variant-numeric: tabular-nums; }
+  .leg-pct { font-weight: 800; color: #0f172a; }
+  .leg-val { display: block; font-size: 10px; color: var(--muted); font-weight: 600; }
 
   /* Notice Banner */
   .notice {
-    background: #eff6ff;
-    border: 1px solid #bfdbfe;
-    color: #1e40af;
-    border-radius: 8px;
-    padding: 8px 11px;
-    font-size: 12px;
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    color: #78350f;
+    border-radius: 9px;
+    padding: 8px 12px;
+    font-size: 11.5px;
+    font-weight: 600;
     display: none;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
   }
-  .notice.show { display: flex; }
+  .notice.show { display: block; }
+  .notice.vlr-notice { background: #fef2f2; border-color: #fca5a5; color: #7f1d1d; }
 
   /* Table Container */
-  .table-card {
-    padding: 0;
-    overflow: hidden;
-  }
-  .table-scroll {
-    width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
+  .table-card { padding: 0; overflow: hidden; }
+  .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   table {
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
-    min-width: 980px;
+    min-width: 1460px;
     font-variant-numeric: tabular-nums;
   }
+  table.compact-table { min-width: 780px; }
   thead th {
     position: sticky;
     top: 0;
@@ -276,9 +413,9 @@
     background: #f8fafc;
     color: #0f172a;
     font-weight: 800;
-    font-size: 11px;
+    font-size: 10.5px;
     text-align: right;
-    padding: 7px 6px;
+    padding: 6.5px 5.5px;
     border-bottom: 2px solid #94a3b8;
     border-right: 1px solid #e2e8f0;
     white-space: nowrap;
@@ -286,35 +423,41 @@
   thead th.group-head {
     text-align: center;
     font-size: 10.5px;
-    padding: 5px 6px;
+    padding: 5.5px 6px;
     border-bottom: 1px solid #cbd5e1;
     text-transform: uppercase;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.04em;
   }
-  thead th.grp-jio { background: #eff6ff; color: #1e3a8a; }
-  thead th.grp-pvt { background: #f0fdf4; color: #166534; }
-  thead th.grp-gov { background: #fef2f2; color: #991b1b; }
-  thead th.grp-ind { background: #eef2ff; color: #312e81; border-left: 2px solid #a5b4fc; }
-  tbody td.col-ind-start { border-left: 2px solid #c7d2fe; }
+  /* Distinct Operator Brand Group Headers */
+  thead th.grp-jio { background: #dbeafe; color: #0b1b3f; }
+  thead th.grp-air { background: #fee2e2; color: #991b1b; }
+  thead th.grp-vi  { background: #fef3c7; color: #92400e; }
+  thead th.grp-gov { background: #e2e8f0; color: #1e293b; }
+  thead th.grp-ind { background: #0b1b3f; color: #fcd34d; }
+  thead th.grp-ind-sub { background: #1e293b; color: #ffffff; }
+  thead th.grp-mnp { background: #fef3c7; color: #78350f; }
+
+  thead th.grp-sep, tbody td.grp-sep { border-left: 2px solid #94a3b8; }
+  thead th.ind-sep, tbody td.ind-sep { border-left: 2px solid #f59e0b; }
 
   thead th:first-child, tbody td:first-child {
     position: sticky;
     left: 0;
     z-index: 6;
     text-align: left;
-    min-width: 142px;
-    max-width: 185px;
+    min-width: 158px;
+    max-width: 200px;
     padding-left: 10px;
     border-right: 2px solid #cbd5e1;
   }
-  thead th:first-child { z-index: 10; background: #f8fafc; }
+  thead th:first-child { z-index: 10; background: #0b1b3f; color: #ffffff; }
 
   tbody td {
-    padding: 6px 6px;
+    padding: 6px 5.5px;
     text-align: right;
     border-bottom: 1px solid #e2e8f0;
     border-right: 1px solid #f1f5f9;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 600;
     white-space: nowrap;
     background: #ffffff;
@@ -326,54 +469,75 @@
     white-space: normal;
     line-height: 1.2;
   }
-  .circle-tag {
+  .sub-tag {
     display: block;
-    font-size: 9.5px;
+    font-size: 9.2px;
     font-weight: 600;
     color: #64748b;
+    margin-top: 1px;
   }
+  .opp-badge {
+    display: inline-block;
+    font-size: 8.8px;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 4px;
+    margin-left: 3px;
+  }
+  .opp-high { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+  .opp-sat  { background: #e2e8f0; color: #475569; }
 
   /* Special Rows */
   tr.pan-row td {
     background: var(--pan-bg) !important;
     font-weight: 800;
-    color: #0f172a;
-    border-top: 2px solid var(--navy);
-    border-bottom: 2px solid var(--navy);
-    font-size: 12px;
+    color: #0b1b3f;
+    border-top: 2px solid var(--navy-deep);
+    border-bottom: 2px solid var(--navy-deep);
+    font-size: 11.8px;
   }
   tr.zone-row td {
     background: var(--zone-bg) !important;
     color: var(--zone-text);
     font-weight: 800;
-    font-size: 11.5px;
+    font-size: 11.2px;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
     padding: 5px 10px;
-    border-bottom: 1px solid #fde047;
+    border-bottom: 1px solid #f59e0b;
   }
   tr.subtotal-row td {
     background: var(--sub-bg) !important;
     font-weight: 800;
     color: #0f172a;
     border-top: 1px solid #93c5fd;
-    border-bottom: 2px solid #60a5fa;
+    border-bottom: 2px solid #3b82f6;
+  }
+  tr.empty-row td {
+    text-align: center !important;
+    padding: 24px 12px;
+    color: #64748b;
+    font-weight: 700;
   }
 
   /* Conditional Highlighting */
-  td.top3 {
-    background: var(--top-bg) !important;
-    color: var(--top-text) !important;
-    font-weight: 800 !important;
-  }
-  td.bot3 {
-    background: var(--bot-bg) !important;
-    color: var(--bot-text) !important;
-    font-weight: 800 !important;
-  }
-  .tri-up { color: #15803d; font-size: 9.5px; margin-left: 2px; }
-  .tri-dn { color: #dc2626; font-size: 9.5px; margin-left: 2px; }
+  td.top3 { background: var(--top-bg) !important; color: var(--top-text) !important; font-weight: 800 !important; }
+  td.bot3 { background: var(--bot-bg) !important; color: var(--bot-text) !important; font-weight: 800 !important; }
+  .tri-up { color: #15803d; font-size: 9px; margin-left: 1.5px; }
+  .tri-dn { color: #dc2626; font-size: 9px; margin-left: 1.5px; }
   .na-cell { color: #94a3b8; font-weight: 500; }
+
+  /* Tele-density Bar */
+  .td-bar-bg {
+    width: 120px;
+    height: 11px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: middle;
+  }
+  .td-bar-fill { height: 100%; border-radius: 999px; }
 
   .footer-note {
     font-size: 11px;
@@ -391,7 +555,7 @@
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.55);
+    background: rgba(11, 27, 63, 0.6);
     display: none;
     align-items: center;
     justify-content: center;
@@ -402,22 +566,22 @@
   .modal-box {
     background: #fff;
     border-radius: 14px;
-    max-width: 580px;
+    max-width: 660px;
     width: 100%;
-    max-height: 85vh;
+    max-height: 86vh;
     overflow-y: auto;
     padding: 16px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    box-shadow: 0 22px 44px rgba(0,0,0,0.28);
   }
   .modal-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid var(--border-light);
+    border-bottom: 2px solid #e2e8f0;
     padding-bottom: 8px;
     margin-bottom: 10px;
   }
-  .modal-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
+  .modal-head h3 { margin: 0; font-size: 16px; font-weight: 800; color: var(--navy-deep); }
   .close-btn {
     border: none; background: #f1f5f9; width: 28px; height: 28px;
     border-radius: 999px; font-weight: 800; cursor: pointer;
@@ -427,9 +591,9 @@
     position: static !important;
     border: 1px solid #e2e8f0;
     padding: 6px 8px;
-    font-size: 12px;
+    font-size: 11.5px;
   }
-  .detail-table th { background: #f8fafc; text-align: left; }
+  .detail-table th { background: #f8fafc; text-align: left; color: #0f172a; }
   .detail-table td { text-align: right; }
   .detail-table td:first-child { text-align: left; font-weight: 700; }
 
@@ -439,9 +603,9 @@
     bottom: 18px;
     left: 50%;
     transform: translateX(-50%) translateY(20px);
-    background: #0f172a;
-    color: #fff;
-    padding: 9px 16px;
+    background: #0b1b3f;
+    color: #fcd34d;
+    padding: 9px 18px;
     border-radius: 999px;
     font-size: 12px;
     font-weight: 700;
@@ -449,71 +613,69 @@
     pointer-events: none;
     transition: all 0.25s ease;
     z-index: 200;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-  /* Mobile Tweaks */
   @media (max-width: 600px) {
     body { padding: 6px; font-size: 12px; }
+    .hero-card { padding: 12px; }
     .card { padding: 10px; }
     .table-card { padding: 0; }
-    thead th:first-child, tbody td:first-child { min-width: 118px; max-width: 135px; font-size: 11px; }
-    tbody td { padding: 5.5px 5px; font-size: 11px; }
+    thead th:first-child, tbody td:first-child { min-width: 124px; max-width: 146px; font-size: 10.8px; }
+    tbody td { padding: 5.5px 4.5px; font-size: 10.8px; }
     .kpi-val { font-size: 15px; }
+    .pie-svg-box { width: 138px; height: 138px; }
   }
 
-  /* Print Styles */
   @media print {
-    @page { size: landscape; margin: 7mm; }
-    body { background: #fff; padding: 0; font-size: 9.5px; }
+    @page { size: landscape; margin: 6mm; }
+    body { background: #fff; padding: 0; font-size: 8.5px; }
     .no-print { display: none !important; }
-    .card { box-shadow: none; border: none; padding: 3px 0; }
+    .card, .hero-card { box-shadow: none; }
     .table-scroll { overflow: visible !important; }
     table { min-width: 100% !important; width: 100% !important; }
-    thead th, tbody td { position: static !important; padding: 3.5px 4px; font-size: 9px; }
+    thead th, tbody td { position: static !important; padding: 3px 3px; font-size: 8px; }
     * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
   }
 </style>
 </head>
 <body>
 <div class="container">
-  <!-- Header Card -->
-  <div class="card">
-    <div class="header-top">
-      <div class="title-block">
-        <h1 id="mainHeading">Jio Base, Market Share &amp; YoY Growth vs Others</h1>
-        <div class="subtitle">
-          <span id="subMeta">Nov-26 vs Nov-25 • Circle Wise • All Home • Base in Lacs</span>
-          <span>•</span>
-          <span class="legend-chip"><span class="swatch top"></span> Top 3</span>
-          <span class="legend-chip"><span class="swatch bot"></span> Bot 3 (▼ only if degrowth)</span>
+
+  <!-- Flagship Header Banner -->
+  <div class="hero-card">
+    <div class="hero-top">
+      <div>
+        <div class="badge-row">
+          <span class="badge-flagship">Core Mobility Business Intelligence • MoM Edition</span>
+          <span id="baseBadge" class="badge-base badge-cms">CMS Base</span>
+        </div>
+        <h1 id="mainHeading">Mobility Operator Performance: Jio vs Airtel vs Vi vs Govt (MoM)</h1>
+        <div class="hero-sub">
+          <span id="subMeta">Nov-26 vs Oct-26 (MoM) • CMS Base • Circle Wise • Total Base (Mobile + M2M) • Lacs</span>
+          <span class="legend-pill"><span class="swatch top"></span> Top 3</span>
+          <span class="legend-pill"><span class="swatch bot"></span> Bot 3 (▼ only if degrowth)</span>
         </div>
       </div>
     </div>
     <div class="action-bar no-print">
-      <button class="btn btn-primary" onclick="downloadScreenshot()">📸 Download Screenshot</button>
+      <button class="btn btn-gold" onclick="downloadScreenshot()">📸 Download Screenshot</button>
       <button class="btn" onclick="window.print()">🖨 Print Layout</button>
-      <button class="btn btn-teal" onclick="shareReport()">📤 Share Picture</button>
-      <button class="btn" onclick="toggleUnit()" id="unitBtn">Unit: Lacs</button>
+      <button class="btn btn-crimson" onclick="shareReport()">📤 Share Picture</button>
+      <button class="btn" onclick="cycleUnit()" id="unitBtn">Unit: Lacs</button>
       <button class="btn" onclick="openMappingModal()">🗺 State vs Circle Map</button>
     </div>
   </div>
 
-  <!-- Filters Card -->
+  <!-- Control Bar (Base Type Dropdown at Last) -->
   <div class="card no-print">
     <div class="controls-grid">
       <div class="control-group">
-        <label class="control-label" for="viewSelect">1. Granularity View</label>
+        <label class="control-label" for="viewSelect">Granularity View</label>
         <select id="viewSelect" class="select-input" onchange="render()">
-          <option value="circle" selected>Circle Wise (22 Telecom LSAs)</option>
-          <option value="state">State / UT Wise (36 States &amp; UTs)</option>
-        </select>
-      </div>
-      <div class="control-group">
-        <label class="control-label" for="periodSelect">2. Comparison Period</label>
-        <select id="periodSelect" class="select-input" onchange="render()">
-          <option value="yoy" selected>YoY - Year on Year (Nov-26 vs Nov-25)</option>
-          <option value="mom">MoM - Month on Month (Nov-26 vs Oct-26)</option>
+          <option value="circle" selected>Circle Wise (22 LSAs)</option>
+          <option value="state">State Wise (36 States &amp; UTs)</option>
         </select>
       </div>
       <div class="control-group">
@@ -527,28 +689,47 @@
         </select>
       </div>
       <div class="control-group">
-        <label class="control-label" for="searchInput">Quick Search</label>
-        <input id="searchInput" class="search-input" type="text" placeholder="Filter State / Circle..." oninput="render()" />
+        <label class="control-label" for="searchInput">Search State or Circle</label>
+        <div class="search-wrap">
+          <input id="searchInput" class="search-input" type="text" placeholder="Type State or Circle (e.g. North East)..." oninput="render()" />
+          <button id="clearSearchBtn" class="search-clear" title="Clear Search" onclick="clearSearch()">✕</button>
+        </div>
+      </div>
+      <div class="control-group">
+        <label class="control-label" for="baseTypeSelect">Base Type (CMS / VLR)</label>
+        <select id="baseTypeSelect" class="select-input" onchange="render()">
+          <option value="cms" selected>CMS Base (Reported Base)</option>
+          <option value="vlr">VLR Base (Active Peak VLR = CMS × VLR%)</option>
+        </select>
       </div>
     </div>
 
-    <div class="tech-row">
-      <span class="tech-label">Tech:</span>
-      <button class="pill active" data-tech="all" onclick="setTech('all')">All Home <span class="pill-sub">(WL+FWA)</span></button>
-      <button class="pill" data-tech="wl" onclick="setTech('wl')">WL <span class="pill-sub">(Wireline)</span></button>
-      <button class="pill" data-tech="fwa" onclick="setTech('fwa')">FWA <span class="pill-sub">(5G+UBR)</span></button>
-      <button class="pill" data-tech="fg5" onclick="setTech('fg5')">5G MU <span class="pill-sub">(5G FWA)</span></button>
-      <button class="pill" data-tech="ubr" onclick="setTech('ubr')">UBR <span class="pill-sub">(UBR Only)</span></button>
+    <div class="seg-row">
+      <span class="seg-label">Parameter:</span>
+      <button class="pill active" data-seg="all" onclick="setSeg('all')">Total Base <span class="pill-sub">(Part 1 + Part 2)</span></button>
+      <button class="pill" data-seg="mob" onclick="setSeg('mob')">Mobile Subscriber Base <span class="pill-sub">(Part 1)</span></button>
+      <button class="pill" data-seg="m2m" onclick="setSeg('m2m')">M2M Subscriber Base <span class="pill-sub">(Part 2)</span></button>
+      <button class="pill" data-seg="mnp" onclick="setSeg('mnp')">MNP <span class="pill-sub">(Part 3 • Within Total)</span></button>
+      <button class="pill" data-seg="td" onclick="setSeg('td')">Tele-density &amp; Opportunity <span class="pill-sub">(State Wise)</span></button>
     </div>
   </div>
 
-  <!-- Live KPI Strip -->
+  <!-- Live 6-Card KPI Strip -->
   <div class="kpi-strip" id="kpiStrip"></div>
 
-  <!-- Context Notice -->
-  <div class="notice no-print" id="dataNotice"></div>
+  <!-- Dynamic Market Share Pie Charts (Auto-Syncs to Zone Filter & Search) -->
+  <div class="card charts-card">
+    <div class="charts-header">
+      <h2 id="chartsHeading">📊 Market Share Visuals (Nov-26)</h2>
+      <span class="scope-pill" id="chartScopeBadge">Live Scope: Pan India</span>
+    </div>
+    <div class="charts-grid" id="chartsGrid"></div>
+  </div>
 
-  <!-- Main Table Card -->
+  <!-- Contextual Note -->
+  <div class="notice" id="dataNotice"></div>
+
+  <!-- Data Table Card -->
   <div class="card table-card">
     <div class="table-scroll">
       <table id="mainTable">
@@ -557,28 +738,29 @@
       </table>
     </div>
     <div class="footer-note">
-      <span>Source: TRAI Telecom Subscription Reports (Nov-25 &amp; Nov-26). Tap any row for detailed breakdown.</span>
-      <span>Pvt Oth = All except BSNL, MTNL &amp; Jio • Govt = BSNL + MTNL • Industry = Jio + Pvt Oth + Govt</span>
+      <span id="footLeft">Source: TRAI Telecom Subscription &amp; VLR Reports (Oct-26 &amp; Nov-26). Tap any row for operator &amp; VLR% drilldown.</span>
+      <span id="footRight">Bifurcated Operators: Jio + Bharti Airtel + Vi (Vodafone Idea) + Govt (BSNL+MTNL) = Total Industry</span>
     </div>
   </div>
+
 </div>
 
 <!-- Row Detail Modal -->
 <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) closeModal('detailModal')">
   <div class="modal-box">
     <div class="modal-head">
-      <h3 id="detailTitle">Breakdown</h3>
+      <h3 id="detailTitle">Operator Breakdown</h3>
       <button class="close-btn" onclick="closeModal('detailModal')">✕</button>
     </div>
     <div id="detailContent"></div>
   </div>
 </div>
 
-<!-- State vs Circle Reference Modal -->
+<!-- State vs Circle Mapping Modal -->
 <div class="modal-backdrop" id="mapModal" onclick="if(event.target===this) closeModal('mapModal')">
   <div class="modal-box">
     <div class="modal-head">
-      <h3>State/UT vs Telecom Circle Mapping</h3>
+      <h3>State Wise vs Circle Wise Mapping (Official Sheet)</h3>
       <button class="close-btn" onclick="closeModal('mapModal')">✕</button>
     </div>
     <div id="mapContent"></div>
@@ -589,11 +771,8 @@
 
 <script>
 /* =====================================================================
-   1. 100% VERIFIED TRAI DATASETS (Nov-2025 & Nov-2026 Reports)
-   - 22 Circles: Exact Oct-25, Nov-25, Oct-26, Nov-26 (WL, 5G FWA, UBR)
-   - 36 States/UTs: Exact Oct-26, Nov-26 (WL Annexure 1.7 + FWA Annexure 1.5)
+   1. 100% VERIFIED TRAI MOBILITY & VLR DATASETS (Oct-26 & Nov-26 MoM)
    ===================================================================== */
-
 const ZONE_ORDER = ["East", "North", "South", "West"];
 
 const CIRCLE_ZONE = {
@@ -603,503 +782,1179 @@ const CIRCLE_ZONE = {
   "Gujarat": "West", "Madhya Pradesh": "West", "Maharashtra": "West", "Mumbai": "West"
 };
 
-// State/UT -> Circle mapping (exact from State vs Circle.xlsx)
-// exactOneToOne: States whose Circle figures in 2026 match State figures 100% identically across WL & FWA
+const MNP_TRAI_ZONE = {
+  "Delhi": "Zone-I", "Gujarat": "Zone-I", "Haryana": "Zone-I", "Himachal Pradesh": "Zone-I",
+  "J & K": "Zone-I", "Maharashtra": "Zone-I", "Mumbai": "Zone-I", "Punjab": "Zone-I",
+  "Rajasthan": "Zone-I", "U.P.(E)": "Zone-I", "U.P.(W)": "Zone-I",
+  "Andhra Pradesh": "Zone-II", "Assam": "Zone-II", "Bihar": "Zone-II", "Karnataka": "Zone-II",
+  "Kerala": "Zone-II", "Kolkata": "Zone-II", "Madhya Pradesh": "Zone-II", "North East": "Zone-II",
+  "Odisha": "Zone-II", "Tamil Nadu": "Zone-II", "West Bengal": "Zone-II"
+};
+
 const STATE_TO_CIRCLE = [
-  { state: "Andhra Pradesh", circle: "Andhra Pradesh", zone: "South", exactOneToOne: false },
-  { state: "Arunachal Pradesh", circle: "North East", zone: "East", exactOneToOne: false },
-  { state: "Assam", circle: "Assam", zone: "East", exactOneToOne: true },
-  { state: "Bihar", circle: "Bihar", zone: "East", exactOneToOne: false },
-  { state: "Chhattisgarh", circle: "Madhya Pradesh", zone: "West", exactOneToOne: false },
-  { state: "Goa", circle: "Maharashtra", zone: "West", exactOneToOne: false },
-  { state: "Gujarat", circle: "Gujarat", zone: "West", exactOneToOne: false },
-  { state: "Haryana", circle: "Haryana", zone: "North", exactOneToOne: false },
-  { state: "Himachal Pradesh", circle: "Himachal Pradesh", zone: "North", exactOneToOne: true },
-  { state: "Jharkhand", circle: "Bihar", zone: "East", exactOneToOne: false },
-  { state: "Karnataka", circle: "Karnataka", zone: "South", exactOneToOne: false },
-  { state: "Kerala", circle: "Kerala", zone: "South", exactOneToOne: false },
-  { state: "Madhya Pradesh", circle: "Madhya Pradesh", zone: "West", exactOneToOne: false },
-  { state: "Maharashtra", circle: "Maharashtra", zone: "West", exactOneToOne: false },
-  { state: "Manipur", circle: "North East", zone: "East", exactOneToOne: false },
-  { state: "Meghalaya", circle: "North East", zone: "East", exactOneToOne: false },
-  { state: "Mizoram", circle: "North East", zone: "East", exactOneToOne: false },
-  { state: "Nagaland", circle: "North East", zone: "East", exactOneToOne: false },
-  { state: "Odisha", circle: "Odisha", zone: "East", exactOneToOne: true },
-  { state: "Punjab", circle: "Punjab", zone: "North", exactOneToOne: false },
-  { state: "Rajasthan", circle: "Rajasthan", zone: "North", exactOneToOne: true },
-  { state: "Sikkim", circle: "West Bengal", zone: "East", exactOneToOne: false },
-  { state: "Tamil Nadu", circle: "Tamil Nadu", zone: "South", exactOneToOne: false },
-  { state: "Telangana", circle: "Andhra Pradesh", zone: "South", exactOneToOne: false },
-  { state: "Tripura", circle: "North East", zone: "East", exactOneToOne: false },
-  { state: "Uttar Pradesh", circle: "U.P.(E)", zone: "North", exactOneToOne: false, excelLabel: "Uttar Pradesh (East)" },
-  { state: "Uttarakhand", circle: "U.P.(W)", zone: "North", exactOneToOne: false, excelLabel: "Uttar Pradesh (West)" },
-  { state: "West Bengal", circle: "West Bengal", zone: "East", exactOneToOne: false },
-  { state: "Andaman & Nicobar Islands", circle: "West Bengal", zone: "East", exactOneToOne: false },
-  { state: "Chandigarh", circle: "Punjab", zone: "North", exactOneToOne: false },
-  { state: "Dadra & Nagar Haveli & Daman & Diu", circle: "Gujarat", zone: "West", exactOneToOne: false },
-  { state: "Delhi", circle: "Delhi", zone: "North", exactOneToOne: false },
-  { state: "Jammu & Kashmir", circle: "J & K", zone: "North", exactOneToOne: false },
-  { state: "Ladakh", circle: "J & K", zone: "North", exactOneToOne: false },
-  { state: "Lakshadweep", circle: "Kerala", zone: "South", exactOneToOne: false },
-  { state: "Puducherry", circle: "Tamil Nadu", zone: "South", exactOneToOne: false }
+  { state: "Andhra Pradesh", circle: "Andhra Pradesh", excelCircle: "Andhra Pradesh", zone: "South", aliases: ["ap", "andhra"] },
+  { state: "Arunachal Pradesh", circle: "North East", excelCircle: "North East", zone: "East", aliases: ["ne", "northeast", "arunachal"] },
+  { state: "Assam", circle: "Assam", excelCircle: "Assam", zone: "East", aliases: ["as"] },
+  { state: "Bihar", circle: "Bihar", excelCircle: "Bihar", zone: "East", aliases: ["br"] },
+  { state: "Chhattisgarh", circle: "Madhya Pradesh", excelCircle: "Madhya Pradesh", zone: "West", aliases: ["mp", "cg"] },
+  { state: "Goa", circle: "Maharashtra", excelCircle: "Maharashtra", zone: "West", aliases: ["mh", "ga"] },
+  { state: "Gujarat", circle: "Gujarat", excelCircle: "Gujarat", zone: "West", aliases: ["gj"] },
+  { state: "Haryana", circle: "Haryana", excelCircle: "Haryana", zone: "North", aliases: ["hr"] },
+  { state: "Himachal Pradesh", circle: "Himachal Pradesh", excelCircle: "Himachal Pradesh", zone: "North", aliases: ["hp", "himachal"] },
+  { state: "Jharkhand", circle: "Bihar", excelCircle: "Bihar", zone: "East", aliases: ["jh", "br"] },
+  { state: "Karnataka", circle: "Karnataka", excelCircle: "Karnataka", zone: "South", aliases: ["ka"] },
+  { state: "Kerala", circle: "Kerala", excelCircle: "Kerala", zone: "South", aliases: ["kl"] },
+  { state: "Madhya Pradesh", circle: "Madhya Pradesh", excelCircle: "Madhya Pradesh", zone: "West", aliases: ["mp"] },
+  { state: "Maharashtra", circle: "Maharashtra", excelCircle: "Maharashtra", zone: "West", aliases: ["mh", "mumbai"] },
+  { state: "Manipur", circle: "North East", excelCircle: "North East", zone: "East", aliases: ["ne", "northeast"] },
+  { state: "Meghalaya", circle: "North East", excelCircle: "North East", zone: "East", aliases: ["ne", "northeast"] },
+  { state: "Mizoram", circle: "North East", excelCircle: "North East", zone: "East", aliases: ["ne", "northeast"] },
+  { state: "Nagaland", circle: "North East", excelCircle: "North East", zone: "East", aliases: ["ne", "northeast"] },
+  { state: "Odisha", circle: "Odisha", excelCircle: "Odisha", zone: "East", aliases: ["orissa", "od"] },
+  { state: "Punjab", circle: "Punjab", excelCircle: "Punjab", zone: "North", aliases: ["pb"] },
+  { state: "Rajasthan", circle: "Rajasthan", excelCircle: "Rajasthan", zone: "North", aliases: ["rj"] },
+  { state: "Sikkim", circle: "West Bengal", excelCircle: "West Bengal", zone: "East", aliases: ["wb", "sk"] },
+  { state: "Tamil Nadu", circle: "Tamil Nadu", excelCircle: "Tamil Nadu", zone: "South", aliases: ["tn", "chennai"] },
+  { state: "Telangana", circle: "Andhra Pradesh", excelCircle: "Andhra Pradesh", zone: "South", aliases: ["ts", "tg", "ap", "andhra"] },
+  { state: "Tripura", circle: "North East", excelCircle: "North East", zone: "East", aliases: ["ne", "northeast"] },
+  { state: "Uttar Pradesh", circle: "U.P.(E)", excelCircle: "Uttar Pradesh (East)", zone: "North", aliases: ["up", "upe", "upw", "u.p.(e)", "u.p.(w)", "uttar pradesh (east)", "uttar pradesh (west)"] },
+  { state: "Uttarakhand", circle: "U.P.(W)", excelCircle: "Uttar Pradesh (West)", zone: "North", aliases: ["uk", "upw", "u.p.(w)", "uttar pradesh (west)", "uttaranchal"] },
+  { state: "West Bengal", circle: "West Bengal", excelCircle: "West Bengal", zone: "East", aliases: ["wb", "kolkata"] },
+  { state: "Andaman & Nicobar Islands", circle: "West Bengal", excelCircle: "West Bengal", zone: "East", aliases: ["wb", "ani", "andaman"] },
+  { state: "Chandigarh", circle: "Punjab", excelCircle: "Punjab", zone: "North", aliases: ["pb", "ch"] },
+  { state: "Dadra & Nagar Haveli & Daman & Diu", circle: "Gujarat", excelCircle: "Gujarat", zone: "West", aliases: ["gj", "dnhdd", "daman", "diu", "dadra"] },
+  { state: "Delhi", circle: "Delhi", excelCircle: "Delhi", zone: "North", aliases: ["dl", "ncr"] },
+  { state: "Jammu & Kashmir", circle: "J & K", excelCircle: "J & K", zone: "North", aliases: ["jk", "j&k", "j & k", "jammu", "kashmir"] },
+  { state: "Ladakh", circle: "J & K", excelCircle: "J & K", zone: "North", aliases: ["jk", "j&k", "j & k", "la"] },
+  { state: "Lakshadweep", circle: "Kerala", excelCircle: "Kerala", zone: "South", aliases: ["kl", "ld"] },
+  { state: "Puducherry", circle: "Tamil Nadu", excelCircle: "Tamil Nadu", zone: "South", aliases: ["tn", "pondicherry", "py"] }
 ];
 
-const CIRCLE_DATA = {"Andhra Pradesh":{"wl":{"jio":[1871489,1904317,2204170,2226290],"govt":[654039,654074,469497,469248],"tot":[4990833,5005387,4977734,4979399]},"fg5":{"jio":[628014,649908,802122,805698],"air":[235361,257548,341282,344276]},"ubr":{"jio":[222266,253677,519668,545532]}},"Assam":{"wl":{"jio":[235418,238455,261579,263773],"govt":[101399,100213,92818,93267],"tot":[411997,413918,457022,460926]},"fg5":{"jio":[170246,178168,227498,228928],"air":[48338,53944,98111,99446]},"ubr":{"jio":[23244,26064,52543,55153]}},"Bihar":{"wl":{"jio":[712170,727126,821321,829349],"govt":[170752,167968,152302,152944],"tot":[1351678,1376032,1560316,1572800]},"fg5":{"jio":[595045,621699,840742,851834],"air":[107879,123880,202606,202927]},"ubr":{"jio":[189771,214052,382015,395408]}},"Delhi":{"wl":{"jio":[1128843,1122566,1213634,1217883],"govt":[711904,705372,483365,375645],"tot":[5310365,5309743,5359395,5257588]},"fg5":{"jio":[229637,229289,233801,234019],"air":[128273,137554,205987,205347]},"ubr":{"jio":[194571,218156,400182,413691]}},"Gujarat":{"wl":{"jio":[863339,890059,955105,964723],"govt":[460823,459726,437541,435886],"tot":[2519731,2568405,2810120,2824637]},"fg5":{"jio":[411200,422040,492122,495143],"air":[142042,155969,239629,239609]},"ubr":{"jio":[197488,221105,395715,408001]}},"Haryana":{"wl":{"jio":[172565,173822,185727,186142],"govt":[371108,376395,302755,282253],"tot":[939635,947693,915270,897053]},"fg5":{"jio":[211262,216664,277277,279827],"air":[68274,74090,107731,106886]},"ubr":{"jio":[130192,145809,238449,246013]}},"Himachal Pradesh":{"wl":{"jio":[76613,77497,83236,82969],"govt":[97822,98290,102294,101522],"tot":[203649,205265,223658,222964]},"fg5":{"jio":[69786,72734,89372,90047],"air":[11834,13104,22774,23029]},"ubr":{"jio":[7007,8012,17298,18203]}},"J & K":{"wl":{"jio":[261035,264832,287103,287178],"govt":[49078,48661,44839,43806],"tot":[456151,462327,506096,506784]},"fg5":{"jio":[162516,167716,206433,208276],"air":[42175,46975,65065,63923]},"ubr":{"jio":[54076,61571,94293,96315]}},"Karnataka":{"wl":{"jio":[1117242,1115757,1370494,1433343],"govt":[663195,662961,465366,468985],"tot":[5883770,5918907,6398268,6495510]},"fg5":{"jio":[385631,393430,467614,468417],"air":[221813,242390,343182,344608]},"ubr":{"jio":[169096,191937,369735,382139]}},"Kerala":{"wl":{"jio":[396351,400463,430705,431966],"govt":[1203892,1198574,983249,978851],"tot":[1844310,1845213,1683328,1682908]},"fg5":{"jio":[158936,167426,208124,208031],"air":[47624,52925,82890,83343]},"ubr":{"jio":[7657,8290,16039,17094]}},"Kolkata":{"wl":{"jio":[617737,625906,709081,722434],"govt":[228567,227382,221800,221950],"tot":[1449832,1463418,1553164,1555502]},"fg5":{"jio":[158927,159893,172176,172113],"air":[75003,80459,115483,115030]},"ubr":{"jio":[120661,136949,256714,265237]}},"Madhya Pradesh":{"wl":{"jio":[1043562,1068019,1250627,1262991],"govt":[306618,305617,312852,313679],"tot":[2114423,2147560,2461933,2481370]},"fg5":{"jio":[500184,518163,682941,690864],"air":[107595,119531,195106,194999]},"ubr":{"jio":[161513,183781,368013,384894]}},"Maharashtra":{"wl":{"jio":[357488,358635,372796,373126],"govt":[636000,633866,599828,594694],"tot":[2676897,2680985,2792843,2797824]},"fg5":{"jio":[572801,590209,697887,703495],"air":[217618,238637,364329,366065]},"ubr":{"jio":[233554,263210,476671,494208]}},"Mumbai":{"wl":{"jio":[1031256,1031751,1106736,1110060],"govt":[824821,810649,593369,563632],"tot":[5329787,5343613,5098568,5074447]},"fg5":{"jio":[100625,102937,117210,117804],"air":[85839,92678,137113,138897]},"ubr":{"jio":[43040,47006,81740,84360]}},"North East":{"wl":{"jio":[233176,236473,259908,261131],"govt":[60937,60091,59883,60257],"tot":[294743,297194,392167,394456]},"fg5":{"jio":[80032,82420,103649,103854],"air":[26453,29534,45465,45240]},"ubr":{"jio":[9932,11158,22097,22548]}},"Odisha":{"wl":{"jio":[345577,351611,402003,406240],"govt":[159711,157597,162327,163434],"tot":[701636,710563,855193,868629]},"fg5":{"jio":[259012,273291,372390,377720],"air":[56595,62951,97268,98171]},"ubr":{"jio":[36246,41164,83610,87857]}},"Punjab":{"wl":{"jio":[445533,449231,490915,493641],"govt":[557465,563328,558811,450458],"tot":[1871750,1891273,1995243,1894836]},"fg5":{"jio":[454094,466746,560164,563408],"air":[117678,128737,189559,187957]},"ubr":{"jio":[173244,192084,335950,349130]}},"Rajasthan":{"wl":{"jio":[556369,565989,645865,648922],"govt":[295747,296170,289957,280078],"tot":[1303703,1317773,1470140,1466371]},"fg5":{"jio":[417140,432040,558599,564069],"air":[148985,163034,238279,235892]},"ubr":{"jio":[203819,227735,399991,412848]}},"Tamil Nadu":{"wl":{"jio":[1014760,1019415,1073373,1081027],"govt":[971772,971918,812611,812791],"tot":[3879877,3895186,3912257,3924355]},"fg5":{"jio":[347520,355938,428264,429148],"air":[305779,336051,467114,471068]},"ubr":{"jio":[125358,138298,266660,278893]}},"U.P.(E)":{"wl":{"jio":[723196,733041,805636,809604],"govt":[140905,141493,148438,146670],"tot":[1284895,1298360,1471306,1478195]},"fg5":{"jio":[614919,638577,838552,847942],"air":[142066,157801,259681,260833]},"ubr":{"jio":[199506,221955,380676,393781]}},"U.P.(W)":{"wl":{"jio":[821865,834130,927490,932853],"govt":[213328,214574,208820,202133],"tot":[1306593,1320493,1575623,1579043]},"fg5":{"jio":[479234,494597,643885,650939],"air":[112806,124512,190144,189658]},"ubr":{"jio":[246608,277550,484478,502155]}},"West Bengal":{"wl":{"jio":[350820,357801,395007,397403],"govt":[177491,173656,183176,185442],"tot":[628097,630884,706096,711431]},"fg5":{"jio":[389107,412257,587641,598702],"air":[64758,73579,100449,98946]},"ubr":{"jio":[86657,97700,165670,170753]}}};
+const CIRCLE_TO_STATES = {};
+STATE_TO_CIRCLE.forEach(s => {
+  CIRCLE_TO_STATES[s.circle] = CIRCLE_TO_STATES[s.circle] || [];
+  CIRCLE_TO_STATES[s.circle].push(s.state);
+});
+CIRCLE_TO_STATES["Kolkata"] = ["West Bengal", "Kolkata"];
+CIRCLE_TO_STATES["Mumbai"] = ["Maharashtra", "Mumbai"];
 
-const STATE_DATA_2026 = {"Andhra Pradesh":{"wl":{"jio":[912645,923825],"govt":[302304,302281],"tot":[3075191,3061750]},"fg5":{"jio":[382397,383803],"air":[174225,176200]},"ubr":{"jio":[224280,235282]}},"Arunachal Pradesh":{"wl":{"jio":[14433,14516],"govt":[3112,3098],"tot":[26824,26987]},"fg5":{"jio":[9537,9576],"air":[6531,6571]},"ubr":{"jio":[877,907]}},"Assam":{"wl":{"jio":[261579,263773],"govt":[92818,93267],"tot":[457022,460926]},"fg5":{"jio":[227498,228928],"air":[98111,99446]},"ubr":{"jio":[52543,55153]}},"Bihar":{"wl":{"jio":[408913,412243],"govt":[79461,80184],"tot":[921383,928957]},"fg5":{"jio":[576342,584000],"air":[166474,166991]},"ubr":{"jio":[258440,266784]}},"Chhattisgarh":{"wl":{"jio":[265117,266522],"govt":[101908,102480],"tot":[448515,450727]},"fg5":{"jio":[189173,190732],"air":[52590,53083]},"ubr":{"jio":[66776,70289]}},"Goa":{"wl":{"jio":[1513,1508],"govt":[63741,63522],"tot":[65925,65671]},"fg5":{"jio":[23899,24016],"air":[8036,8053]},"ubr":{"jio":[1368,1518]}},"Gujarat":{"wl":{"jio":[950276,959897],"govt":[431602,429940],"tot":[2794645,2809140]},"fg5":{"jio":[487468,490458],"air":[236645,236610]},"ubr":{"jio":[393539,405743]}},"Haryana":{"wl":{"jio":[325998,326572],"govt":[302755,282253],"tot":[1171794,1152476]},"fg5":{"jio":[329340,331843],"air":[164853,163956]},"ubr":{"jio":[319588,329582]}},"Himachal Pradesh":{"wl":{"jio":[83236,82969],"govt":[102294,101522],"tot":[223658,222964]},"fg5":{"jio":[89372,90047],"air":[22774,23029]},"ubr":{"jio":[17298,18203]}},"Jharkhand":{"wl":{"jio":[412408,417106],"govt":[72841,72760],"tot":[638933,643843]},"fg5":{"jio":[264400,267834],"air":[36132,35936]},"ubr":{"jio":[123575,128624]}},"Karnataka":{"wl":{"jio":[1370494,1433343],"govt":[465366,468985],"tot":[6398238,6495480]},"fg5":{"jio":[467614,468417],"air":[343182,344608]},"ubr":{"jio":[369735,382139]}},"Kerala":{"wl":{"jio":[430705,431966],"govt":[972083,967667],"tot":[1672162,1671724]},"fg5":{"jio":[208124,208031],"air":[82143,82570]},"ubr":{"jio":[16039,17094]}},"Madhya Pradesh":{"wl":{"jio":[985510,996469],"govt":[210944,211199],"tot":[2013418,2030643]},"fg5":{"jio":[493768,500132],"air":[142516,141916]},"ubr":{"jio":[301237,314605]}},"Maharashtra":{"wl":{"jio":[1478019,1481678],"govt":[1129456,1094804],"tot":[7825576,7806690]},"fg5":{"jio":[791198,797283],"air":[493406,496909]},"ubr":{"jio":[557043,577050]}},"Manipur":{"wl":{"jio":[69244,69585],"govt":[10659,10918],"tot":[102045,102871]},"fg5":{"jio":[28410,28195],"air":[9511,9282]},"ubr":{"jio":[8822,8796]}},"Meghalaya":{"wl":{"jio":[59944,60277],"govt":[17618,17631],"tot":[93973,94483]},"fg5":{"jio":[15889,15971],"air":[7742,7720]},"ubr":{"jio":[1503,1576]}},"Mizoram":{"wl":{"jio":[44906,45211],"govt":[6678,6689],"tot":[52681,52966]},"fg5":{"jio":[9446,9529],"air":[1726,1702]},"ubr":{"jio":[1934,2029]}},"Nagaland":{"wl":{"jio":[38135,38251],"govt":[2572,2572],"tot":[47110,47291]},"fg5":{"jio":[14978,15045],"air":[7132,7014]},"ubr":{"jio":[4091,4236]}},"Odisha":{"wl":{"jio":[402003,406240],"govt":[162327,163434],"tot":[855193,868629]},"fg5":{"jio":[372390,377720],"air":[97268,98171]},"ubr":{"jio":[83610,87857]}},"Punjab":{"wl":{"jio":[456466,458998],"govt":[499085,406223],"tot":[1819437,1731854]},"fg5":{"jio":[550847,554124],"air":[181437,180346]},"ubr":{"jio":[323978,336800]}},"Rajasthan":{"wl":{"jio":[645865,648922],"govt":[289957,280078],"tot":[1470140,1466371]},"fg5":{"jio":[558599,564069],"air":[238279,235892]},"ubr":{"jio":[399991,412848]}},"Sikkim":{"wl":{"jio":[2310,2327],"govt":[4604,4604],"tot":[9054,9084]},"fg5":{"jio":[6348,6365],"air":[2689,2794]},"ubr":{"jio":[370,403]}},"Tamil Nadu":{"wl":{"jio":[1068192,1075789],"govt":[773352,773534],"tot":[3856723,3868696]},"fg5":{"jio":[418532,419446],"air":[450821,454454]},"ubr":{"jio":[259019,270943]}},"Telangana":{"wl":{"jio":[1291525,1302465],"govt":[166623,166388],"tot":[1901974,1917071]},"fg5":{"jio":[419725,421895],"air":[167057,168076]},"ubr":{"jio":[295388,310250]}},"Tripura":{"wl":{"jio":[33246,33291],"govt":[19244,19349],"tot":[69534,69858]},"fg5":{"jio":[25389,25538],"air":[12823,12951]},"ubr":{"jio":[4870,5004]}},"Uttar Pradesh":{"wl":{"jio":[1730933,1737626],"govt":[275988,268586],"tot":[3074025,3082654]},"fg5":{"jio":[1395488,1411242],"air":[471328,471877]},"ubr":{"jio":[878678,909395]}},"Uttarakhand":{"wl":{"jio":[347736,349397],"govt":[81270,80217],"tot":[434752,435575]},"fg5":{"jio":[138667,139462],"air":[33646,33947]},"ubr":{"jio":[91711,95323]}},"West Bengal":{"wl":{"jio":[1101778,1117510],"govt":[358405,360489],"tot":[2203632,2210919]},"fg5":{"jio":[753469,764450],"air":[213226,211166]},"ubr":{"jio":[422014,435587]}},"Andaman & Nicobar Islands":{"wl":{"jio":[0,0],"govt":[41967,42299],"tot":[46574,46931]},"fg5":{"jio":[0,0],"air":[17,16]},"ubr":{"jio":[0,0]}},"Chandigarh":{"wl":{"jio":[34449,34643],"govt":[59726,44235],"tot":[175006,162452]},"fg5":{"jio":[9317,9284],"air":[8122,7611]},"ubr":{"jio":[11972,12330]}},"Dadra & Nagar Haveli & Daman & Diu":{"wl":{"jio":[4829,4826],"govt":[5939,5946],"tot":[15475,15496]},"fg5":{"jio":[4654,4685],"air":[2984,2999]},"ubr":{"jio":[2176,2258]}},"Delhi":{"wl":{"jio":[727820,732887],"govt":[483365,375645],"tot":[4641793,4541674]},"fg5":{"jio":[130020,130180],"air":[93716,92944]},"ubr":{"jio":[213808,221340]}},"Jammu & Kashmir":{"wl":{"jio":[282973,283051],"govt":[43099,42208],"tot":[494071,494816]},"fg5":{"jio":[203973,205735],"air":[61737,60637]},"ubr":{"jio":[94249,96271]}},"Ladakh":{"wl":{"jio":[4130,4127],"govt":[1740,1598],"tot":[12025,11968]},"fg5":{"jio":[2460,2541],"air":[3328,3286]},"ubr":{"jio":[44,44]}},"Lakshadweep":{"wl":{"jio":[0,0],"govt":[8578,8584],"tot":[8578,8584]},"fg5":{"jio":[0,0],"air":[747,773]},"ubr":{"jio":[0,0]}},"Puducherry":{"wl":{"jio":[5181,5238],"govt":[42417,42436],"tot":[58661,58807]},"fg5":{"jio":[9732,9702],"air":[16293,16614]},"ubr":{"jio":[7641,7950]}}};
+const CIRCLE_MOB = {"Andhra Pradesh":{"mob":{"air":[35294393,35356162],"vi":[8480060,8483810],"bsnl":[7749048,7744709],"mtnl":[0,0],"jio":[32147155,32148605],"tot":[83670656,83733286]},"m2m":{"air":[5158789,5317703],"vi":[257677,275150],"bsnl":[61658,92861],"jio":[1027708,1063004],"tot":[6505832,6748718]}},"Assam":{"mob":{"air":[12836330,12849640],"vi":[1488945,1488299],"bsnl":[2907461,2905484],"mtnl":[0,0],"jio":[9678396,9668093],"tot":[26911132,26911516]},"m2m":{"air":[2568725,2634082],"vi":[393,397],"bsnl":[705,702],"jio":[756215,756215],"tot":[3326038,3391396]}},"Bihar":{"mob":{"air":[41709027,41755160],"vi":[7544295,7575473],"bsnl":[5313809,5320980],"mtnl":[0,0],"jio":[43502898,43736868],"tot":[98070029,98388481]},"m2m":{"air":[8641023,8781178],"vi":[8761,5729],"bsnl":[274238,280345],"jio":[2917921,2918921],"tot":[11841943,11986173]}},"Delhi":{"mob":{"air":[19974559,20063072],"vi":[9271819,9277175],"bsnl":[0,0],"mtnl":[116655,114076],"jio":[19823018,19875723],"tot":[49186051,49330046]},"m2m":{"air":[22237861,22598950],"vi":[8295090,8328252],"bsnl":[0,0],"jio":[1106558,1119424],"tot":[31639509,32046626]}},"Gujarat":{"mob":{"air":[13229553,13270887],"vi":[17702220,17697438],"bsnl":[3320833,3328476],"mtnl":[0,0],"jio":[31730112,31650769],"tot":[65982718,65947570]},"m2m":{"air":[2932238,2924532],"vi":[2656529,2981906],"bsnl":[2474,2405],"jio":[2909473,3011911],"tot":[8500714,8920754]}},"Haryana":{"mob":{"air":[7791784,7822291],"vi":[5571144,5565421],"bsnl":[3024800,3024533],"mtnl":[0,0],"jio":[8320972,8314440],"tot":[24708700,24726685]},"m2m":{"air":[216711,216724],"vi":[607884,614347],"bsnl":[1851827,1870157],"jio":[23856,25557],"tot":[2700278,2726785]}},"Himachal Pradesh":{"mob":{"air":[3639380,3619984],"vi":[388127,390130],"bsnl":[1824136,1834776],"mtnl":[0,0],"jio":[3333152,3333116],"tot":[9184795,9178006]},"m2m":{"air":[5774,5924],"vi":[0,0],"bsnl":[2112,2112],"jio":[343855,392623],"tot":[351741,400659]}},"J & K":{"mob":{"air":[6645827,6647007],"vi":[262388,264355],"bsnl":[864992,865811],"mtnl":[0,0],"jio":[5450674,5483430],"tot":[13223881,13260603]},"m2m":{"air":[519012,538455],"vi":[0,0],"bsnl":[1005,1126],"jio":[719312,719499],"tot":[1239329,1259080]}},"Karnataka":{"mob":{"air":[33317929,33377210],"vi":[5122259,5141939],"bsnl":[4862383,4898415],"mtnl":[0,0],"jio":[23233761,23290691],"tot":[66536332,66708255]},"m2m":{"air":[12642885,12788868],"vi":[2767291,2781916],"bsnl":[25810,25792],"jio":[3996770,4049677],"tot":[19432756,19646253]}},"Kerala":{"mob":{"air":[9687631,9692859],"vi":[12391911,12393328],"bsnl":[8818330,8830579],"mtnl":[0,0],"jio":[10822458,10836945],"tot":[41720330,41753711]},"m2m":{"air":[267714,280916],"vi":[496674,504654],"bsnl":[339454,377401],"jio":[587443,619678],"tot":[1691285,1782649]}},"Kolkata":{"mob":{"air":[5351969,5340563],"vi":[4114988,4098464],"bsnl":[1427238,1428400],"mtnl":[0,0],"jio":[10909453,10982861],"tot":[21803648,21850288]},"m2m":{"air":[747428,768318],"vi":[368135,377322],"bsnl":[560,560],"jio":[87427,87477],"tot":[1203550,1233677]}},"Madhya Pradesh":{"mob":{"air":[17744439,17817623],"vi":[12086335,12139390],"bsnl":[5218105,5237232],"mtnl":[0,0],"jio":[46905903,47152089],"tot":[81954782,82346334]},"m2m":{"air":[1008401,1033897],"vi":[546317,549758],"bsnl":[8764,9715],"jio":[4900121,5046593],"tot":[6463603,6639963]}},"Maharashtra":{"mob":{"air":[23777048,23873404],"vi":[20147244,20248301],"bsnl":[5286259,5307809],"mtnl":[0,0],"jio":[44337187,44746020],"tot":[93547738,94175534]},"m2m":{"air":[11360416,11603490],"vi":[492669,500034],"bsnl":[103834,111525],"jio":[563029,572377],"tot":[12519948,12787426]}},"Mumbai":{"mob":{"air":[10103973,10118649],"vi":[8773628,8768833],"bsnl":[0,0],"mtnl":[28884,28116],"jio":[12163045,12096422],"tot":[31069530,31012020]},"m2m":{"air":[6796747,6916848],"vi":[2004310,1965047],"bsnl":[0,0],"jio":[1635878,1693201],"tot":[10436935,10575096]}},"North East":{"mob":{"air":[6618515,6629175],"vi":[582276,577840],"bsnl":[1334319,1339685],"mtnl":[0,0],"jio":[4219533,4263199],"tot":[12754643,12809899]},"m2m":{"air":[280475,284398],"vi":[42,42],"bsnl":[554,554],"jio":[572024,579115],"tot":[853095,864109]}},"Odisha":{"mob":{"air":[12281392,12300582],"vi":[1403402,1414843],"bsnl":[5510831,5519903],"mtnl":[0,0],"jio":[16063686,16049751],"tot":[35259311,35285079]},"m2m":{"air":[1216550,1223834],"vi":[125848,136249],"bsnl":[11488,11927],"jio":[2988825,3152155],"tot":[4342711,4524165]}},"Punjab":{"mob":{"air":[12944902,12995567],"vi":[5146439,5123208],"bsnl":[4144095,4152753],"mtnl":[0,0],"jio":[11932479,11975494],"tot":[34167915,34247022]},"m2m":{"air":[1362172,1391104],"vi":[440426,460458],"bsnl":[7254,7330],"jio":[34540,34840],"tot":[1844392,1893732]}},"Rajasthan":{"mob":{"air":[24115225,24243124],"vi":[7844285,7845112],"bsnl":[5364905,5376332],"mtnl":[0,0],"jio":[27886427,28026192],"tot":[65210842,65490760]},"m2m":{"air":[2465749,2523800],"vi":[207613,214784],"bsnl":[849865,987857],"jio":[1003656,954452],"tot":[4526883,4680893]}},"Tamil Nadu":{"mob":{"air":[32126546,32187432],"vi":[11675942,11668660],"bsnl":[6476700,6493522],"mtnl":[0,0],"jio":[25033555,25040026],"tot":[75312743,75389640]},"m2m":{"air":[2138871,2244415],"vi":[2615105,2643055],"bsnl":[1374797,1327120],"jio":[620263,668606],"tot":[6749036,6883196]}},"U.P.(E)":{"mob":{"air":[37077448,37230119],"vi":[14830253,14916411],"bsnl":[8534554,8563077],"mtnl":[0,0],"jio":[45312092,45817756],"tot":[105754347,106527363]},"m2m":{"air":[4738492,4795388],"vi":[1841596,1732004],"bsnl":[17719,17719],"jio":[680045,680242],"tot":[7277852,7225353]}},"U.P.(W)":{"mob":{"air":[20141248,20256112],"vi":[11416615,11415928],"bsnl":[5265493,5297682],"mtnl":[0,0],"jio":[25335591,25395191],"tot":[62158947,62364913]},"m2m":{"air":[3679961,3796458],"vi":[564666,564667],"bsnl":[4074,3681],"jio":[1042351,1044901],"tot":[5291052,5409707]}},"West Bengal":{"mob":{"air":[19501275,19515116],"vi":[9879107,9861172],"bsnl":[2490189,2490987],"mtnl":[0,0],"jio":[27053876,27155743],"tot":[58924447,59023018]},"m2m":{"air":[17675,17823],"vi":[1551,1533],"bsnl":[119837,124654],"jio":[510,510],"tot":[139573,144520]}}};
+const STATE_MOB = {"Andhra Pradesh":{"mob":{"air":[17804743,17824314],"vi":[4401238,4422932],"bsnl":[5096582,5103229],"mtnl":[0,0],"jio":[16292975,16308033],"tot":[43595538,43658508]},"m2m":{"air":[3902939,4023913],"vi":[105243,117320],"bsnl":[55557,59104],"jio":[452927,452927],"tot":[4516666,4653264]}},"Arunachal Pradesh":{"mob":{"air":[874623,876274],"vi":[70685,69414],"bsnl":[131968,131408],"mtnl":[0,0],"jio":[295643,305900],"tot":[1372919,1382996]},"m2m":{"air":[2,2],"vi":[10,10],"bsnl":[121,121],"jio":[50,50],"tot":[183,183]}},"Assam":{"mob":{"air":[12836330,12849640],"vi":[1488945,1488299],"bsnl":[2907461,2905484],"mtnl":[0,0],"jio":[9678396,9668093],"tot":[26911132,26911516]},"m2m":{"air":[2568725,2634082],"vi":[393,397],"bsnl":[705,702],"jio":[756215,756215],"tot":[3326038,3391396]}},"Bihar":{"mob":{"air":[32762645,32807490],"vi":[6869809,6901403],"bsnl":[3613229,3617028],"mtnl":[0,0],"jio":[29187380,29368122],"tot":[72433063,72694043]},"m2m":{"air":[8109131,8242456],"vi":[7163,4651],"bsnl":[271963,277932],"jio":[2057832,2058832],"tot":[10446089,10583871]}},"Chhattisgarh":{"mob":{"air":[4220735,4250882],"vi":[1856828,1866713],"bsnl":[2253412,2265451],"mtnl":[0,0],"jio":[12442373,12324695],"tot":[20773348,20707741]},"m2m":{"air":[543435,549109],"vi":[130866,130678],"bsnl":[3884,4883],"jio":[2343314,2392363],"tot":[3021499,3077033]}},"Goa":{"mob":{"air":[516518,520788],"vi":[688613,707423],"bsnl":[122744,122334],"mtnl":[0,0],"jio":[1007266,1014358],"tot":[2335141,2364903]},"m2m":{"air":[5946,6407],"vi":[13617,14115],"bsnl":[0,0],"jio":[0,0],"tot":[19563,20522]}},"Gujarat":{"mob":{"air":[12921317,12962626],"vi":[17448344,17446104],"bsnl":[3308596,3316199],"mtnl":[0,0],"jio":[31351157,31273675],"tot":[65029414,64998604]},"m2m":{"air":[2928456,2920675],"vi":[2631769,2955250],"bsnl":[2471,2402],"jio":[2909415,3011848],"tot":[8472111,8890175]}},"Haryana":{"mob":{"air":[11639879,11686771],"vi":[7289463,7284016],"bsnl":[3024800,3024533],"mtnl":[1766,1726],"jio":[11541325,11567266],"tot":[33497233,33564312]},"m2m":{"air":[7098950,7221816],"vi":[1188507,1163224],"bsnl":[1851827,1870157],"jio":[860839,868939],"tot":[11000123,11124136]}},"Himachal Pradesh":{"mob":{"air":[3639380,3619984],"vi":[388127,390130],"bsnl":[1824136,1834776],"mtnl":[0,0],"jio":[3333152,3333116],"tot":[9184795,9178006]},"m2m":{"air":[5774,5924],"vi":[0,0],"bsnl":[2112,2112],"jio":[343855,392623],"tot":[351741,400659]}},"Jharkhand":{"mob":{"air":[8946382,8947670],"vi":[674486,674070],"bsnl":[1700580,1703952],"mtnl":[0,0],"jio":[14315518,14368746],"tot":[25636966,25694438]},"m2m":{"air":[531892,538722],"vi":[1598,1078],"bsnl":[2275,2413],"jio":[860089,860089],"tot":[1395854,1402302]}},"Karnataka":{"mob":{"air":[33317929,33377210],"vi":[5122259,5141939],"bsnl":[4862383,4898415],"mtnl":[0,0],"jio":[23233761,23290691],"tot":[66536332,66708255]},"m2m":{"air":[12642885,12788868],"vi":[2767291,2781916],"bsnl":[25810,25792],"jio":[3996770,4049677],"tot":[19432756,19646253]}},"Kerala":{"mob":{"air":[9676861,9681934],"vi":[12390834,12392293],"bsnl":[8751867,8763737],"mtnl":[0,0],"jio":[10822458,10758401],"tot":[41642020,41596365]},"m2m":{"air":[267714,280916],"vi":[496674,504654],"bsnl":[339454,377401],"jio":[587443,619678],"tot":[1691285,1782649]}},"Madhya Pradesh":{"mob":{"air":[13523704,13566741],"vi":[10229507,10272677],"bsnl":[2964693,2971781],"mtnl":[0,0],"jio":[34463530,34827394],"tot":[61181434,61638593]},"m2m":{"air":[464966,484788],"vi":[415451,419080],"bsnl":[4880,4832],"jio":[2556807,2654230],"tot":[3442104,3562930]}},"Maharashtra":{"mob":{"air":[33364503,33471265],"vi":[28232259,28309711],"bsnl":[5163515,5185475],"mtnl":[28884,28116],"jio":[55492966,55828084],"tot":[122282127,122822651]},"m2m":{"air":[18151217,18513931],"vi":[2483362,2450966],"bsnl":[103834,111525],"jio":[2198907,2265578],"tot":[22937320,23342000]}},"Manipur":{"mob":{"air":[1299375,1298636],"vi":[141918,140759],"bsnl":[92847,93342],"mtnl":[0,0],"jio":[817908,824411],"tot":[2352048,2357148]},"m2m":{"air":[11687,12196],"vi":[8,8],"bsnl":[0,0],"jio":[1500,1500],"tot":[13195,13704]}},"Meghalaya":{"mob":{"air":[1255061,1256667],"vi":[127574,126869],"bsnl":[328698,329899],"mtnl":[0,0],"jio":[1091504,1102745],"tot":[2802837,2816180]},"m2m":{"air":[144950,144950],"vi":[8,8],"bsnl":[280,280],"jio":[85434,85534],"tot":[230672,230772]}},"Mizoram":{"mob":{"air":[764883,766615],"vi":[27833,27366],"bsnl":[213646,214374],"mtnl":[0,0],"jio":[388853,393962],"tot":[1395215,1402317]},"m2m":{"air":[90454,93282],"vi":[4,4],"bsnl":[4,4],"jio":[2468,2468],"tot":[92930,95758]}},"Nagaland":{"mob":{"air":[863096,863429],"vi":[68322,67900],"bsnl":[76622,79045],"mtnl":[0,0],"jio":[564232,568830],"tot":[1572272,1579204]},"m2m":{"air":[1061,1066],"vi":[6,6],"bsnl":[125,125],"jio":[0,0],"tot":[1192,1197]}},"Odisha":{"mob":{"air":[12281392,12300582],"vi":[1403402,1414843],"bsnl":[5510831,5519903],"mtnl":[0,0],"jio":[16063686,16049751],"tot":[35259311,35285079]},"m2m":{"air":[1216550,1223834],"vi":[125848,136249],"bsnl":[11488,11927],"jio":[2988825,3152155],"tot":[4342711,4524165]}},"Punjab":{"mob":{"air":[12278479,12335216],"vi":[4926068,4903532],"bsnl":[3942259,3949518],"mtnl":[0,0],"jio":[11357383,11400216],"tot":[32504189,32588482]},"m2m":{"air":[1313070,1338948],"vi":[378414,397665],"bsnl":[7198,7274],"jio":[28004,28204],"tot":[1726686,1772091]}},"Rajasthan":{"mob":{"air":[24115225,24243124],"vi":[7844285,7845112],"bsnl":[5364905,5376332],"mtnl":[0,0],"jio":[27886427,28026192],"tot":[65210842,65490760]},"m2m":{"air":[2465749,2523800],"vi":[207613,214784],"bsnl":[849865,987857],"jio":[1003656,954452],"tot":[4526883,4680893]}},"Sikkim":{"mob":{"air":[188513,188995],"vi":[154781,152305],"bsnl":[75716,75853],"mtnl":[0,0],"jio":[343621,343804],"tot":[762631,760957]},"m2m":{"air":[0,0],"vi":[22,21],"bsnl":[0,0],"jio":[0,0],"tot":[22,21]}},"Tamil Nadu":{"mob":{"air":[31534304,31590310],"vi":[11507068,11497621],"bsnl":[6368110,6384170],"mtnl":[0,0],"jio":[24647964,24654345],"tot":[74057446,74126446]},"m2m":{"air":[2131295,2236844],"vi":[2568718,2595606],"bsnl":[1374797,1327120],"jio":[620263,668606],"tot":[6695073,6828176]}},"Telangana":{"mob":{"air":[17489650,17531848],"vi":[4078822,4060878],"bsnl":[2652466,2641480],"mtnl":[0,0],"jio":[15854180,15840572],"tot":[40075118,40074778]},"m2m":{"air":[1255850,1293790],"vi":[152434,157830],"bsnl":[6101,33757],"jio":[574781,610077],"tot":[1989166,2095454]}},"Tripura":{"mob":{"air":[1561477,1567554],"vi":[145944,145532],"bsnl":[490538,491617],"mtnl":[0,0],"jio":[1061393,1067351],"tot":[3259352,3272054]},"m2m":{"air":[32321,32902],"vi":[6,6],"bsnl":[24,24],"jio":[482572,489563],"tot":[514923,522495]}},"Uttar Pradesh":{"mob":{"air":[58793436,59041813],"vi":[26053856,26119206],"bsnl":[12331400,12389392],"mtnl":[3627,3547],"jio":[69779539,70420508],"tot":[166961858,167974466]},"m2m":{"air":[16243011,16601801],"vi":[2700226,2580071],"bsnl":[20525,20225],"jio":[1856563,1859692],"tot":[20820325,21061789]}},"Uttarakhand":{"mob":{"air":[3375097,3400376],"vi":[2330994,2352694],"bsnl":[1468647,1471367],"mtnl":[0,0],"jio":[4592092,4581700],"tot":[11766830,11806137]},"m2m":{"air":[766018,796025],"vi":[126084,125828],"bsnl":[1268,1175],"jio":[6046,6046],"tot":[899416,929074]}},"West Bengal":{"mob":{"air":[24500583,24503179],"vi":[13832514,13800435],"bsnl":[3657138,3661746],"mtnl":[0,0],"jio":[37522638,37697699],"tot":[79512873,79663059]},"m2m":{"air":[765103,786141],"vi":[369664,378834],"bsnl":[63764,64659],"jio":[87937,87987],"tot":[1286468,1317621]}},"Andaman & Nicobar Islands":{"mob":{"air":[164148,163505],"vi":[6800,6896],"bsnl":[184573,181788],"mtnl":[0,0],"jio":[97070,97101],"tot":[452591,449290]},"m2m":{"air":[0,0],"vi":[0,0],"bsnl":[56633,60555],"jio":[0,0],"tot":[56633,60555]}},"Chandigarh":{"mob":{"air":[666423,660351],"vi":[170392,169164],"bsnl":[201836,203235],"mtnl":[0,0],"jio":[575096,575278],"tot":[1613747,1608028]},"m2m":{"air":[49102,52156],"vi":[27464,27887],"bsnl":[56,56],"jio":[6536,6636],"tot":[83158,86735]}},"Dadra & Nagar Haveli & Daman & Diu":{"mob":{"air":[308236,308261],"vi":[253876,251334],"bsnl":[12237,12277],"mtnl":[0,0],"jio":[378955,377094],"tot":[953304,948966]},"m2m":{"air":[3782,3857],"vi":[24760,26656],"bsnl":[3,3],"jio":[58,63],"tot":[28603,30579]}},"Delhi":{"mob":{"air":[11176627,11242634],"vi":[5465497,5469531],"bsnl":[0,0],"mtnl":[111262,108803],"jio":[12878717,12912180],"tot":[29632103,29733148]},"m2m":{"air":[6765046,6787878],"vi":[7328967,7405053],"bsnl":[0,0],"jio":[129362,135447],"tot":[14223375,14328378]}},"Jammu & Kashmir":{"mob":{"air":[6383233,6380323],"vi":[262388,264355],"bsnl":[717974,718657],"mtnl":[0,0],"jio":[5282517,5315608],"tot":[12646112,12678943]},"m2m":{"air":[517431,536873],"vi":[0,0],"bsnl":[804,901],"jio":[719312,719499],"tot":[1237547,1257273]}},"Ladakh":{"mob":{"air":[262594,266684],"vi":[0,0],"bsnl":[147018,147154],"mtnl":[0,0],"jio":[168157,167822],"tot":[577769,581660]},"m2m":{"air":[1581,1582],"vi":[0,0],"bsnl":[201,225],"jio":[0,0],"tot":[1782,1807]}},"Lakshadweep":{"mob":{"air":[10770,10925],"vi":[1077,1035],"bsnl":[66463,66842],"mtnl":[0,0],"jio":[0,0],"tot":[78310,78802]},"m2m":{"air":[0,0],"vi":[0,0],"bsnl":[0,0],"jio":[0,0],"tot":[0,0]}},"Puducherry":{"mob":{"air":[592242,597122],"vi":[168874,171039],"bsnl":[108590,109352],"mtnl":[0,0],"jio":[385591,385681],"tot":[1255297,1263194]},"m2m":{"air":[7576,7571],"vi":[46387,47449],"bsnl":[0,0],"jio":[0,0],"tot":[53963,55020]}}};
+const TELEDENSITY = {"INDIA":96.33,"Dadra & Nagar Haveli & Daman & Diu":60.64,"Bihar":63.8,"Jharkhand":68.22,"Nagaland":71.68,"Madhya Pradesh":75.49,"Manipur":75.65,"Chhattisgarh":78.09,"Puducherry":78.94,"Uttar Pradesh":79.81,"West Bengal":83.96,"Assam":84.32,"Rajasthan":86.55,"Odisha":87.17,"Arunachal Pradesh":88.44,"Tripura":91.19,"Meghalaya":91.5,"Andhra Pradesh":97.01,"Gujarat":104.24,"Jammu & Kashmir":105.93,"Sikkim":109.42,"Tamil Nadu":110.75,"Uttarakhand":111.32,"Telangana":116.18,"Punjab":118.23,"Maharashtra":119.94,"Mizoram":122.26,"Kerala":125.02,"Lakshadweep":125.94,"Himachal Pradesh":130.71,"Karnataka":135.87,"Andaman & Nicobar Islands":136.89,"Haryana":147.93,"Chandigarh":148.01,"Goa":154.88,"Ladakh":196.67,"Delhi":214.73};
+const MNP_LSA = {"Andhra Pradesh":[659684,654196],"Assam":[148454,153520],"Bihar":[1600537,1464302],"Delhi":[732289,577738],"Gujarat":[1037221,769167],"Haryana":[484959,425292],"Himachal Pradesh":[58462,51196],"J & K":[83041,75664],"Karnataka":[682587,617820],"Kerala":[276838,248066],"Kolkata":[177802,177692],"Madhya Pradesh":[1570386,1527519],"Maharashtra":[1072505,938425],"Mumbai":[294654,258481],"North East":[51320,54399],"Odisha":[285914,275365],"Punjab":[395814,329154],"Rajasthan":[814906,691080],"Tamil Nadu":[555129,530231],"U.P.(E)":[2460857,2249034],"U.P.(W)":[1595111,1479250],"West Bengal":[1394853,1389425]};
+const VLR_OCT = {"Andhra Pradesh":{"air":95.53,"bsnl":58.62,"vi":96.7,"mtnl":0.0,"jio":96.23,"ov":92.7},"Assam":{"air":98.12,"bsnl":21.48,"vi":88.07,"mtnl":0.0,"jio":98.61,"ov":90.42},"Bihar":{"air":90.54,"bsnl":28.35,"vi":85.21,"mtnl":0.0,"jio":96.36,"ov":89.47},"Delhi":{"air":96.92,"bsnl":0.0,"vi":48.75,"mtnl":173.76,"jio":99.53,"ov":87.24},"Gujarat":{"air":106.77,"bsnl":43.35,"vi":89.15,"mtnl":0.0,"jio":103.2,"ov":97.47},"Haryana":{"air":103.42,"bsnl":20.08,"vi":92.9,"mtnl":0.0,"jio":108.18,"ov":87.67},"Himachal Pradesh":{"air":98.05,"bsnl":46.64,"vi":104.09,"mtnl":0.0,"jio":103.13,"ov":90.41},"J & K":{"air":107.15,"bsnl":54.66,"vi":80.74,"mtnl":0.0,"jio":88.23,"ov":95.46},"Karnataka":{"air":97.28,"bsnl":65.69,"vi":68.64,"mtnl":0.0,"jio":91.85,"ov":91.13},"Kerala":{"air":98.24,"bsnl":113.06,"vi":93.65,"mtnl":0.0,"jio":94.73,"ov":99.08},"Kolkata":{"air":94.91,"bsnl":71.08,"vi":92.55,"mtnl":0.0,"jio":101.4,"ov":96.07},"Madhya Pradesh":{"air":94.57,"bsnl":41.31,"vi":86.26,"mtnl":0.0,"jio":96.77,"ov":91.52},"Maharashtra":{"air":107.09,"bsnl":88.7,"vi":94.48,"mtnl":0.0,"jio":109.93,"ov":104.9},"Mumbai":{"air":97.07,"bsnl":0.0,"vi":72.28,"mtnl":86.03,"jio":91.2,"ov":88.67},"North East":{"air":98.1,"bsnl":48.78,"vi":97.31,"mtnl":0.0,"jio":106.2,"ov":96.08},"Odisha":{"air":97.93,"bsnl":39.18,"vi":85.81,"mtnl":0.0,"jio":100.47,"ov":90.49},"Punjab":{"air":111.5,"bsnl":31.98,"vi":92.34,"mtnl":0.0,"jio":105.39,"ov":97.33},"Rajasthan":{"air":100.62,"bsnl":32.76,"vi":93.1,"mtnl":0.0,"jio":98.15,"ov":92.68},"Tamil Nadu":{"air":95.09,"bsnl":86.35,"vi":80.51,"mtnl":0.0,"jio":98.88,"ov":92.9},"U.P.(E)":{"air":99.37,"bsnl":28.38,"vi":82.2,"mtnl":0.0,"jio":95.06,"ov":89.72},"U.P.(W)":{"air":104.89,"bsnl":30.54,"vi":93.04,"mtnl":0.0,"jio":97.06,"ov":93.92},"West Bengal":{"air":93.14,"bsnl":75.4,"vi":92.06,"mtnl":0.0,"jio":100.43,"ov":95.52}};
+const VLR_NOV = {"Andhra Pradesh":{"air":94.38,"bsnl":58.36,"vi":96.29,"mtnl":0.0,"jio":96.84,"ov":92.35},"Assam":{"air":97.15,"bsnl":21.42,"vi":88.11,"mtnl":0.0,"jio":96.31,"ov":89.15},"Bihar":{"air":92.36,"bsnl":26.97,"vi":90.99,"mtnl":0.0,"jio":101.78,"ov":92.93},"Delhi":{"air":96.18,"bsnl":0.0,"vi":48.81,"mtnl":122.62,"jio":94.84,"ov":85.62},"Gujarat":{"air":108.57,"bsnl":42.57,"vi":87.64,"mtnl":0.0,"jio":101.58,"ov":96.62},"Haryana":{"air":104.43,"bsnl":19.46,"vi":93.65,"mtnl":0.0,"jio":106.78,"ov":87.57},"Himachal Pradesh":{"air":93.28,"bsnl":45.43,"vi":95.88,"mtnl":0.0,"jio":100.27,"ov":86.93},"J & K":{"air":109.39,"bsnl":54.46,"vi":78.94,"mtnl":0.0,"jio":83.35,"ov":94.43},"Karnataka":{"air":97.58,"bsnl":62.66,"vi":67.26,"mtnl":0.0,"jio":91.63,"ov":90.93},"Kerala":{"air":96.0,"bsnl":112.46,"vi":93.26,"mtnl":0.0,"jio":94.43,"ov":98.26},"Kolkata":{"air":94.06,"bsnl":70.63,"vi":90.5,"mtnl":0.0,"jio":98.79,"ov":94.19},"Madhya Pradesh":{"air":95.92,"bsnl":41.85,"vi":86.92,"mtnl":0.0,"jio":95.36,"ov":91.12},"Maharashtra":{"air":106.33,"bsnl":87.86,"vi":93.74,"mtnl":0.0,"jio":107.49,"ov":103.44},"Mumbai":{"air":95.55,"bsnl":0.0,"vi":71.92,"mtnl":51.77,"jio":87.01,"ov":86.59},"North East":{"air":96.23,"bsnl":48.52,"vi":97.39,"mtnl":0.0,"jio":104.9,"ov":94.67},"Odisha":{"air":97.79,"bsnl":38.69,"vi":84.01,"mtnl":0.0,"jio":98.39,"ov":89.33},"Punjab":{"air":109.55,"bsnl":31.96,"vi":92.46,"mtnl":0.0,"jio":104.61,"ov":96.34},"Rajasthan":{"air":100.8,"bsnl":31.9,"vi":94.3,"mtnl":0.0,"jio":100.75,"ov":93.79},"Tamil Nadu":{"air":96.83,"bsnl":87.24,"vi":80.48,"mtnl":0.0,"jio":97.71,"ov":93.35},"U.P.(E)":{"air":101.93,"bsnl":29.63,"vi":68.97,"mtnl":0.0,"jio":94.75,"ov":88.72},"U.P.(W)":{"air":108.22,"bsnl":30.67,"vi":121.73,"mtnl":0.0,"jio":100.9,"ov":101.69},"West Bengal":{"air":92.24,"bsnl":74.53,"vi":92.8,"mtnl":0.0,"jio":100.54,"ov":95.36}};
 
 /* =====================================================================
-   2. STATE & CALCULATION ENGINE
+   2. APP STATE & BIFURCATED CMS / VLR CALCULATION ENGINE
    ===================================================================== */
-let currentTech = "all"; // all, wl, fwa, fg5, ubr
-let unitMode = "lacs";   // lacs | exact
-let renderSnapshot = null; // Stores exact display model for high-DPI screenshot
+let currentSeg = "all"; // all | mob | m2m | mnp | td
+const UNITS = ["lacs", "crores", "million", "exact"];
+let unitIdx = 0;
+let renderSnapshot = null;
 
-function setTech(tech) {
-  currentTech = tech;
-  document.querySelectorAll('.pill[data-tech]').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.tech === tech);
+function getUnit() { return UNITS[unitIdx]; }
+function getUnitLabel() { return { lacs: "Lacs", crores: "Crores", million: "Million", exact: "Exact Subs" }[getUnit()]; }
+function getUnitShort() { return { lacs: "Lacs", crores: "Cr", million: "Mn", exact: "Subs" }[getUnit()]; }
+function getBaseType() { return document.getElementById('baseTypeSelect').value; }
+
+function cycleUnit() {
+  unitIdx = (unitIdx + 1) % UNITS.length;
+  document.getElementById('unitBtn').textContent = `Unit: ${getUnitLabel()}`;
+  render();
+}
+
+function clearSearch() {
+  document.getElementById('searchInput').value = "";
+  render();
+}
+
+function setSeg(seg) {
+  currentSeg = seg;
+  document.querySelectorAll('.pill[data-seg]').forEach(btn => {
+    btn.classList.remove('active', 'active-gold');
+    if (btn.dataset.seg === seg) {
+      btn.classList.add((seg === 'mnp' || seg === 'td') ? 'active-gold' : 'active');
+    }
   });
-  render();
-}
-
-function switchToMoM() {
-  document.getElementById('periodSelect').value = 'mom';
-  render();
-}
-
-function toggleUnit() {
-  unitMode = unitMode === "lacs" ? "exact" : "lacs";
-  document.getElementById('unitBtn').textContent = unitMode === "lacs" ? "Unit: Lacs" : "Unit: Exact Subs";
-  render();
-}
-
-function getCircleNumbers(name, tech) {
-  const d = CIRCLE_DATA[name];
-  const calc = (idx) => {
-    const wlJ = d.wl.jio[idx], wlG = d.wl.govt[idx], wlT = d.wl.tot[idx], wlP = wlT - wlJ - wlG;
-    const f5J = d.fg5.jio[idx], f5P = d.fg5.air[idx], f5T = f5J + f5P;
-    const uJ  = d.ubr.jio[idx];
-    if (tech === "wl")  return { jio: wlJ, pvt: wlP, govt: wlG, tot: wlT };
-    if (tech === "fg5") return { jio: f5J, pvt: f5P, govt: 0,   tot: f5T };
-    if (tech === "ubr") return { jio: uJ,  pvt: 0,   govt: 0,   tot: uJ  };
-    if (tech === "fwa") return { jio: f5J + uJ, pvt: f5P, govt: 0, tot: f5T + uJ };
-    return { jio: wlJ + f5J + uJ, pvt: wlP + f5P, govt: wlG, tot: wlT + f5T + uJ };
-  };
-  return { nov25: calc(1), oct26: calc(2), nov26: calc(3) };
-}
-
-function getStateNumbers(stObj, tech) {
-  const d = STATE_DATA_2026[stObj.state];
-  const calc26 = (i) => {
-    const wlJ = d.wl.jio[i], wlG = d.wl.govt[i], wlT = d.wl.tot[i], wlP = wlT - wlJ - wlG;
-    const f5J = d.fg5.jio[i], f5P = d.fg5.air[i], f5T = f5J + f5P;
-    const uJ  = d.ubr.jio[i];
-    if (tech === "wl")  return { jio: wlJ, pvt: wlP, govt: wlG, tot: wlT };
-    if (tech === "fg5") return { jio: f5J, pvt: f5P, govt: 0,   tot: f5T };
-    if (tech === "ubr") return { jio: uJ,  pvt: 0,   govt: 0,   tot: uJ  };
-    if (tech === "fwa") return { jio: f5J + uJ, pvt: f5P, govt: 0, tot: f5T + uJ };
-    return { jio: wlJ + f5J + uJ, pvt: wlP + f5P, govt: wlG, tot: wlT + f5T + uJ };
-  };
-  let nov25 = null;
-  if (stObj.exactOneToOne) {
-    nov25 = getCircleNumbers(stObj.circle, tech).nov25;
+  if (seg === 'mnp') {
+    document.getElementById('viewSelect').value = 'circle';
+  } else if (seg === 'td') {
+    document.getElementById('viewSelect').value = 'state';
   }
-  return { nov25, oct26: calc26(0), nov26: calc26(1) };
+  render();
+}
+
+function getSegLabel(s) {
+  return {
+    all: "Total Base (Mobile + M2M)",
+    mob: "Mobile Subscriber Base (Part 1)",
+    m2m: "M2M Subscriber Base (Part 2)",
+    mnp: "MNP Porting Requests (Part 3 • Within Total)",
+    td:  "Tele-density & Opportunity (Nov-26)"
+  }[s];
+}
+
+function getVlrPctObj(circleName, monthIdx, stateName=null) {
+  const src = monthIdx === 0 ? VLR_OCT : VLR_NOV;
+  const base = src[circleName] || { air:100, bsnl:100, vi:100, mtnl:0, jio:100, ov:100 };
+  let mtnlPct = base.mtnl || 0;
+  if (mtnlPct === 0 && stateName) {
+    if (stateName === "Maharashtra") mtnlPct = src["Mumbai"].mtnl;
+    else if (stateName === "Haryana" || stateName === "Uttar Pradesh") mtnlPct = src["Delhi"].mtnl;
+  }
+  return { air: base.air || 0, vi: base.vi || 0, bsnl: base.bsnl || 0, mtnl: mtnlPct, jio: base.jio || 0, ov: base.ov || 0 };
+}
+
+function extractBucket(raw, seg, baseType, circleName, stateName=null) {
+  const calc = (i) => {
+    let jio = 0, air = 0, vi = 0, bsnl = 0, mtnl = 0;
+    if (seg === "mob" || seg === "all") {
+      jio  += raw.mob.jio[i];
+      air  += raw.mob.air[i];
+      vi   += raw.mob.vi[i];
+      bsnl += raw.mob.bsnl[i];
+      mtnl += raw.mob.mtnl[i];
+    }
+    if (seg === "m2m" || seg === "all") {
+      jio  += raw.m2m.jio[i];
+      air  += raw.m2m.air[i];
+      vi   += raw.m2m.vi[i];
+      bsnl += raw.m2m.bsnl[i];
+    }
+    if (baseType === "vlr") {
+      const vp = getVlrPctObj(circleName, i, stateName);
+      jio  = jio  * (vp.jio  / 100);
+      air  = air  * (vp.air  / 100);
+      vi   = vi   * (vp.vi   / 100);
+      bsnl = bsnl * (vp.bsnl / 100);
+      mtnl = mtnl * (vp.mtnl / 100);
+    }
+    const govt = bsnl + mtnl;
+    const tot  = jio + air + vi + govt;
+    return { jio, air, vi, bsnl, mtnl, govt, tot };
+  };
+  return { oct: calc(0), nov: calc(1) };
 }
 
 function sumBuckets(list) {
-  const res = {
-    nov25: { jio:0, pvt:0, govt:0, tot:0 },
-    oct26: { jio:0, pvt:0, govt:0, tot:0 },
-    nov26: { jio:0, pvt:0, govt:0, tot:0 }
-  };
-  let has25 = list.length > 0, has26 = list.length > 0;
-  for (const item of list) {
-    if (!item.nov25) has25 = false;
-    if (!item.nov26 || !item.oct26) has26 = false;
-    if (item.nov25) {
-      res.nov25.jio += item.nov25.jio; res.nov25.pvt += item.nov25.pvt;
-      res.nov25.govt += item.nov25.govt; res.nov25.tot += item.nov25.tot;
-    }
-    if (item.oct26) {
-      res.oct26.jio += item.oct26.jio; res.oct26.pvt += item.oct26.pvt;
-      res.oct26.govt += item.oct26.govt; res.oct26.tot += item.oct26.tot;
-    }
-    if (item.nov26) {
-      res.nov26.jio += item.nov26.jio; res.nov26.pvt += item.nov26.pvt;
-      res.nov26.govt += item.nov26.govt; res.nov26.tot += item.nov26.tot;
+  const zero = () => ({ jio:0, air:0, vi:0, bsnl:0, mtnl:0, govt:0, tot:0 });
+  const out = { oct: zero(), nov: zero() };
+  for (const b of list) {
+    for (const p of ["oct", "nov"]) {
+      for (const k of Object.keys(out[p])) out[p][k] += b[p][k];
     }
   }
+  return out;
+}
+
+function computeMoMMetrics(bucket) {
+  const o = bucket.oct, n = bucket.nov;
+  const shr = (v) => n.tot > 0 ? (v / n.tot) * 100 : null;
+  const pct = (diff, prev) => prev > 0 ? (diff / prev) * 100 : null;
+
+  const jioAbs = n.jio - o.jio;
+  const airAbs = n.air - o.air;
+  const viAbs  = n.vi  - o.vi;
+  const govtAbs = n.govt - o.govt;
+  const indAbs = n.tot - o.tot;
+
   return {
-    nov25: has25 ? res.nov25 : null,
-    oct26: has26 ? res.oct26 : null,
-    nov26: has26 ? res.nov26 : null
+    jioBase: n.jio,  jioShare: shr(n.jio),  jioAbs,  jioPct: pct(jioAbs, o.jio),
+    airBase: n.air,  airShare: shr(n.air),  airAbs,  airPct: pct(airAbs, o.air),
+    viBase:  n.vi,   viShare:  shr(n.vi),   viAbs,   viPct:  pct(viAbs,  o.vi),
+    govtBase: n.govt, govtShare: shr(n.govt), govtAbs, govtPct: pct(govtAbs, o.govt),
+    indBase: n.tot,  indAbs,   indPct: pct(indAbs, o.tot),
+    raw: bucket
   };
 }
 
-function computeMetrics(data, period) {
-  const cur = data.nov26;
-  const prev = period === "yoy" ? data.nov25 : data.oct26;
-  if (!cur) return { validCur: false, validCmp: false, raw: data };
-  const jioBase = cur.jio;
-  const indBase = cur.tot;
-  const jioShare = cur.tot > 0 ? (cur.jio / cur.tot) * 100 : null;
-  if (!prev) {
-    return {
-      validCur: true, validCmp: false,
-      jioBase, jioShare, indBase,
-      jioAbs: null, jioPct: null,
-      pvtAbs: null, pvtPct: null,
-      govtAbs: null, govtPct: null,
-      indAbs: null, indPct: null,
-      raw: data
-    };
+function normStr(s) { return (s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+
+function matchesSearchState(stObj, rawQuery) {
+  if (!rawQuery) return true;
+  const q = rawQuery.toLowerCase();
+  const qn = normStr(rawQuery);
+  const fields = [stObj.state, stObj.circle, stObj.excelCircle, stObj.zone, ...(stObj.aliases || [])];
+  for (const f of fields) {
+    if (!f) continue;
+    if (f.toLowerCase().includes(q)) return true;
+    if (qn.length >= 2 && normStr(f).includes(qn)) return true;
   }
-  const jioAbs = cur.jio - prev.jio;
-  const jioPct = prev.jio > 0 ? (jioAbs / prev.jio) * 100 : null;
-  const pvtAbs = cur.pvt - prev.pvt;
-  const pvtPct = prev.pvt > 0 ? (pvtAbs / prev.pvt) * 100 : null;
-  const govtAbs = cur.govt - prev.govt;
-  const govtPct = prev.govt > 0 ? (govtAbs / prev.govt) * 100 : null;
-  const indAbs = cur.tot - prev.tot;
-  const indPct = prev.tot > 0 ? (indAbs / prev.tot) * 100 : null;
-  return {
-    validCur: true, validCmp: true,
-    jioBase, jioShare,
-    jioAbs, jioPct,
-    pvtAbs, pvtPct,
-    govtAbs, govtPct,
-    indBase, indAbs, indPct,
-    raw: data
-  };
+  return false;
+}
+
+function matchesSearchCircle(circleName, rawQuery) {
+  if (!rawQuery) return true;
+  const q = rawQuery.toLowerCase();
+  const qn = normStr(rawQuery);
+  const mappedStates = CIRCLE_TO_STATES[circleName] || [];
+  const extraAliases = [];
+  if (circleName === "U.P.(E)") extraAliases.push("Uttar Pradesh (East)", "UP East", "UPE");
+  if (circleName === "U.P.(W)") extraAliases.push("Uttar Pradesh (West)", "UP West", "UPW");
+  if (circleName === "J & K") extraAliases.push("Jammu & Kashmir", "JK", "J&K");
+  if (circleName === "North East") extraAliases.push("NE", "NorthEast");
+  const fields = [circleName, CIRCLE_ZONE[circleName], ...mappedStates, ...extraAliases];
+  for (const f of fields) {
+    if (!f) continue;
+    if (f.toLowerCase().includes(q)) return true;
+    if (qn.length >= 2 && normStr(f).includes(qn)) return true;
+  }
+  return false;
 }
 
 /* =====================================================================
-   3. FORMATTING HELPERS (HTML + PLAIN TEXT FOR CANVAS)
+   3. FORMATTERS
    ===================================================================== */
+function scaleNum(v) {
+  const u = getUnit();
+  if (u === "lacs") return v / 100000;
+  if (u === "crores") return v / 10000000;
+  if (u === "million") return v / 1000000;
+  return v;
+}
 function fmtBaseText(v) {
-  if (v === null || v === undefined) return "—";
-  if (unitMode === "lacs") return (v / 100000).toFixed(2);
-  return Math.round(v).toLocaleString('en-IN');
+  if (v === null || v === undefined) return "-";
+  const u = getUnit();
+  if (u === "exact") return Math.round(v).toLocaleString('en-IN');
+  return scaleNum(v).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 function fmtAbsText(v) {
-  if (v === null || v === undefined) return "—";
+  if (v === null || v === undefined) return "-";
   const sign = v > 0 ? "+" : (v < 0 ? "-" : "");
   const abs = Math.abs(v);
-  if (unitMode === "lacs") return sign + (abs / 100000).toFixed(2);
-  return sign + Math.round(abs).toLocaleString('en-IN');
+  const u = getUnit();
+  if (u === "exact") return sign + Math.round(abs).toLocaleString('en-IN');
+  return sign + scaleNum(abs).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 function fmtShareText(v) {
-  if (v === null || v === undefined) return "—";
+  if (v === null || v === undefined) return "-";
   return v.toFixed(1) + "%";
 }
 function fmtPctParts(v, isTop3, allowTriangle=true) {
-  if (v === null || v === undefined) return { text: "—", tri: "", triType: "" };
+  if (v === null || v === undefined) return { text: "-", tri: "", triType: "" };
   const sign = v > 0 ? "+" : "";
   let tri = "", triType = "";
   if (allowTriangle) {
     if (isTop3 && v > 0) { tri = "▲"; triType = "up"; }
     else if (v < 0) { tri = "▼"; triType = "dn"; }
   }
-  return { text: `${sign}${v.toFixed(1)}%`, tri, triType };
-}
-
-function fmtBaseHtml(v) {
-  const t = fmtBaseText(v);
-  return t === "—" ? '<span class="na-cell">—</span>' : t;
-}
-function fmtAbsHtml(v) {
-  const t = fmtAbsText(v);
-  return t === "—" ? '<span class="na-cell">—</span>' : t;
-}
-function fmtShareHtml(v) {
-  const t = fmtShareText(v);
-  return t === "—" ? '<span class="na-cell">—</span>' : t;
+  return { text: `${sign}${v.toFixed(2)}%`, tri, triType };
 }
 function fmtPctHtml(v, isTop3, allowTriangle=true) {
   const p = fmtPctParts(v, isTop3, allowTriangle);
-  if (p.text === "—") return '<span class="na-cell">—</span>';
+  if (p.text === "-") return '<span class="na-cell">-</span>';
   if (p.triType === "up") return `${p.text}<span class="tri-up">▲</span>`;
   if (p.triType === "dn") return `${p.text}<span class="tri-dn">▼</span>`;
   return p.text;
 }
 
-function getTechLabel(t) {
+/* =====================================================================
+   4. DYNAMIC SVG PIE / DONUT CHART ENGINE
+   ===================================================================== */
+function buildDonutSVG(slices, centerTop, centerBottom) {
+  const total = slices.reduce((a, s) => a + Math.max(0, s.val), 0);
+  const cx = 80, cy = 80, r = 56, strokeW = 28;
+  const circ = 2 * Math.PI * r;
+  let offset = 0;
+  let paths = "";
+
+  if (total <= 0) {
+    paths = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="${strokeW}" />`;
+  } else {
+    slices.forEach(s => {
+      const frac = Math.max(0, s.val) / total;
+      const dash = frac * circ;
+      if (dash > 0.3) {
+        paths += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.color}" stroke-width="${strokeW}" stroke-dasharray="${dash.toFixed(2)} ${(circ - dash).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})" />`;
+      }
+      offset += dash;
+    });
+  }
+
+  return `
+    <svg viewBox="0 0 160 160" width="100%" height="100%">
+      ${paths}
+      <circle cx="${cx}" cy="${cy}" r="${r - strokeW/2 - 1}" fill="#ffffff" />
+      <text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="18" font-weight="800" fill="#0b1b3f">${centerTop}</text>
+      <text x="${cx}" y="${cy + 13}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">${centerBottom}</text>
+    </svg>
+  `;
+}
+
+function buildChartPanelHtml(spec) {
+  const total = spec.slices.reduce((a, s) => a + Math.max(0, s.val), 0);
+  const legendHtml = spec.slices.map(s => {
+    const pct = total > 0 ? (s.val / total * 100).toFixed(1) + "%" : "0.0%";
+    const valStr = spec.valFormatter ? spec.valFormatter(s.val) : fmtBaseText(s.val) + " " + getUnitShort();
+    return `
+      <div class="leg-item">
+        <div class="leg-left"><span class="leg-dot" style="background:${s.color}"></span>${s.label}</div>
+        <div class="leg-right">
+          <span class="leg-pct">${pct}</span>
+          <span class="leg-val">${valStr}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+  return `
+    <div class="chart-panel">
+      <div class="chart-panel-title">
+        <span>${spec.title}</span>
+        <span class="chart-panel-sub">${spec.subtitle}</span>
+      </div>
+      <div class="pie-wrap">
+        <div class="pie-svg-box">${buildDonutSVG(spec.slices, spec.centerTop, spec.centerBottom)}</div>
+        <div class="pie-legend">${legendHtml}</div>
+      </div>
+    </div>
+  `;
+}
+
+function buildMobilityPieInfo(bucket, scopeTitle, baseTag) {
+  const n = bucket.nov;
+  const pvtTot = n.jio + n.air + n.vi;
+  const jioPct = n.tot > 0 ? (n.jio / n.tot * 100).toFixed(1) + "%" : "0.0%";
+  const airPct = n.tot > 0 ? (n.air / n.tot * 100).toFixed(1) + "%" : "0.0%";
+  const leader = n.jio >= n.air ? { name: "Jio Share", pct: jioPct } : { name: "Airtel Lead", pct: airPct };
+  const jioPvtPct = pvtTot > 0 ? (n.jio / pvtTot * 100).toFixed(1) + "%" : "0.0%";
+  const airPvtPct = pvtTot > 0 ? (n.air / pvtTot * 100).toFixed(1) + "%" : "0.0%";
+  const pvtLeader = n.jio >= n.air ? { name: "Jio (Pvt)", pct: jioPvtPct } : { name: "Airtel (Pvt)", pct: airPvtPct };
+
   return {
-    all: "All Home (WL + FWA)",
-    wl: "WL (Wireline)",
-    fwa: "FWA (5G + UBR)",
-    fg5: "5G MU (5G FWA)",
-    ubr: "UBR (UBR Only)"
-  }[t];
+    heading: `📊 Market Share Visuals • ${scopeTitle} (${baseTag})`,
+    scopeLabel: `${scopeTitle} • ${baseTag}`,
+    specs: [
+      {
+        title: `All-Operator Market Share (${baseTag})`,
+        subtitle: `${scopeTitle} • Nov-26`,
+        centerTop: leader.pct,
+        centerBottom: leader.name,
+        slices: [
+          { label: "Reliance Jio", val: n.jio, color: "#1d4ed8" },
+          { label: "Bharti Airtel", val: n.air, color: "#dc2626" },
+          { label: "Vi (Vodafone Idea)", val: n.vi, color: "#f59e0b" },
+          { label: "Govt (BSNL+MTNL)", val: n.govt, color: "#475569" }
+        ]
+      },
+      {
+        title: `Private Trio Split: Jio vs Airtel vs Vi`,
+        subtitle: `${scopeTitle} • Excl. Govt`,
+        centerTop: pvtLeader.pct,
+        centerBottom: pvtLeader.name,
+        slices: [
+          { label: "Reliance Jio", val: n.jio, color: "#1d4ed8" },
+          { label: "Bharti Airtel", val: n.air, color: "#dc2626" },
+          { label: "Vi (Vodafone Idea)", val: n.vi, color: "#f59e0b" }
+        ]
+      }
+    ]
+  };
+}
+
+function getScopeDescription(view, zoneF, searchRaw, filteredItems) {
+  const unitNoun = view === "circle" ? "Circle" : "State/UT";
+  const unitPl = view === "circle" ? "Circles" : "States/UTs";
+  if (searchRaw) {
+    if (filteredItems.length === 1) return filteredItems[0].name;
+    return `Search "${searchRaw}" (${filteredItems.length} ${filteredItems.length === 1 ? unitNoun : unitPl})`;
+  }
+  if (zoneF !== "ALL") return `${zoneF} Zone (${filteredItems.length} ${unitPl})`;
+  return "Pan India";
 }
 
 /* =====================================================================
-   4. RENDER ENGINE
+   5. MAIN RENDER CONTROLLER
    ===================================================================== */
 function render() {
-  const view = document.getElementById('viewSelect').value;     // circle | state
-  const period = document.getElementById('periodSelect').value; // yoy | mom
+  const view = document.getElementById('viewSelect').value;
   const zoneF = document.getElementById('zoneFilter').value;
-  const search = document.getElementById('searchInput').value.trim().toLowerCase();
+  const searchRaw = document.getElementById('searchInput').value.trim();
+  const baseType = getBaseType();
+  const baseTag = baseType === "vlr" ? "VLR Base" : "CMS Base";
+  const unitLabel = getUnitLabel();
+  const unitShort = getUnitShort();
 
-  const pTag = period === "yoy" ? "YoY" : "MoM";
-  const pDates = period === "yoy" ? "Nov-26 vs Nov-25" : "Nov-26 vs Oct-26";
-  const vLabel = view === "circle" ? "Circle Wise (22 LSAs)" : "State/UT Wise (36 States/UTs)";
-  const unitLabel = unitMode === "lacs" ? "Lacs" : "Exact Subs";
-  const absUnit = unitMode === "lacs" ? "Lacs" : "Subs";
+  document.getElementById('clearSearchBtn').classList.toggle('show', searchRaw.length > 0);
+  document.getElementById('baseTypeSelect').classList.toggle('select-vlr-active', baseType === "vlr");
 
-  const headingText = `Jio Base, Market Share & ${pTag} Growth vs Others`;
-  const subMetaText = `${pDates} • ${vLabel} • ${getTechLabel(currentTech)} • Base & Abs in ${unitLabel}`;
+  const baseBadge = document.getElementById('baseBadge');
+  baseBadge.textContent = baseType === "vlr" ? "VLR Base (Active Peak)" : "CMS Base (Reported)";
+  baseBadge.className = "badge-base " + (baseType === "vlr" ? "badge-vlr" : "badge-cms");
+
+  const vLabel = view === "circle" ? "Circle Wise (22 LSAs)" : "State Wise (36 States/UTs)";
+  const headingText = currentSeg === "mnp"
+    ? "India Mobility MNP Porting Analysis (MoM)"
+    : (currentSeg === "td"
+      ? "India State/UT Tele-density & Operator Share Opportunity"
+      : `Mobility ${baseType.toUpperCase()} Performance: Jio vs Bharti Airtel vs Vi vs Govt`);
+  const subMetaText = currentSeg === "td"
+    ? `As of Nov-26 • State Wise (36 States/UTs) • ${baseTag} Shares • India Benchmark: 96.33%`
+    : (currentSeg === "mnp"
+      ? `Nov-26 vs Oct-26 (MoM) • Circle Wise (22 LSAs) • Part 3 MNP (Within Total) • Values in ${unitLabel}`
+      : `Nov-26 vs Oct-26 (MoM) • ${baseTag} • ${vLabel} • ${getSegLabel(currentSeg)} • Values in ${unitLabel}`);
 
   document.getElementById('mainHeading').textContent = headingText;
   document.getElementById('subMeta').textContent = subMetaText;
 
-  // Notice Banner (only needed for State/UT + YoY because 2025.pdf only reports 22 Circles)
   const noticeEl = document.getElementById('dataNotice');
-  if (view === "state" && period === "yoy") {
-    noticeEl.innerHTML = `<span><strong>Note (State/UT YoY):</strong> 2025 TRAI report publishes 22 Circles only (not 36 States/UTs). Nov-26 Bases &amp; Shares are shown for all 36 States/UTs, while YoY growth is exact for Pan-India, Zone Subtotals, and 1-to-1 States (Assam, HP, Odisha, Rajasthan).</span> <button class="btn btn-inline" onclick="switchToMoM()">Switch to MoM (Full 36 States/UTs)</button>`;
+  noticeEl.classList.remove('vlr-notice');
+  if (currentSeg === "mnp") {
+    noticeEl.innerHTML = `<strong>MNP Note (Part 3):</strong> TRAI publishes MNP requests Circle-wise (22 LSAs). MNP represents porting churn within the existing Mobile Base and does NOT add to Total Industry subscribers.`;
+    noticeEl.classList.add('show');
+  } else if (currentSeg === "td") {
+    noticeEl.innerHTML = `<strong>Tele-density Opportunity Indicator:</strong> Tele-density shows SIM connections per 100 population. States below 100% represent direct <strong>Unserved Market Opportunity</strong>, shown alongside bifurcated Nov-26 ${baseTag} Market Shares for Jio, Bharti Airtel, and Vi.`;
+    noticeEl.classList.add('show');
+  } else if (baseType === "vlr") {
+    noticeEl.innerHTML = `<strong>VLR Base Active:</strong> Every operator's Oct-26 and Nov-26 CMS subscriber base (Jio, Bharti Airtel, Vi, BSNL, MTNL) is multiplied by its exact TRAI Peak VLR% from the Oct-26 and Nov-26 VLR Annexures${view === "state" ? " (mapped to each State via State vs Circle.xlsx)" : ""}. Differential MoM Abs and Growth % reflect net active VLR movement.`;
+    noticeEl.classList.add('show', 'vlr-notice');
+  } else if (currentSeg === "all") {
+    noticeEl.innerHTML = `<strong>Structure Note:</strong> Total Base = <strong>Part 1 (Mobile Subscriber Base) + Part 2 (M2M Subscriber Base)</strong>, bifurcated into <strong>Jio, Bharti Airtel, Vi (Vodafone Idea), and Govt (BSNL+MTNL)</strong> in both Absolute and Share %. <strong>Part 3 (MNP: 14.94 Mn)</strong> is within the Mobile Base and not double-counted.`;
     noticeEl.classList.add('show');
   } else {
     noticeEl.classList.remove('show');
   }
 
-  // Table Header
-  document.getElementById('tableHead').innerHTML = `
-    <tr>
-      <th rowspan="2">${view === "circle" ? "Circle / Region" : "State / UT"}</th>
-      <th colspan="2" class="group-head grp-jio">Jio (Nov-26)</th>
-      <th colspan="2" class="group-head grp-jio">Jio ${pTag}</th>
-      <th colspan="2" class="group-head grp-pvt">Pvt Oth ${pTag}</th>
-      <th colspan="2" class="group-head grp-gov">Govt ${pTag}</th>
-      <th colspan="3" class="group-head grp-ind">Industry (Jio+Oth+Govt)</th>
-    </tr>
-    <tr>
-      <th class="grp-jio">Base<br>(${absUnit})</th>
-      <th class="grp-jio">Share<br>(%)</th>
-      <th class="grp-jio">Abs<br>(${absUnit})</th>
-      <th class="grp-jio">Growth<br>(%)</th>
-      <th class="grp-pvt">Abs<br>(${absUnit})</th>
-      <th class="grp-pvt">Growth<br>(%)</th>
-      <th class="grp-gov">Abs<br>(${absUnit})</th>
-      <th class="grp-gov">Growth<br>(%)</th>
-      <th class="grp-ind">Base<br>(${absUnit})</th>
-      <th class="grp-ind" style="border-left:none;">Abs<br>(${absUnit})</th>
-      <th class="grp-ind" style="border-left:none;">Growth<br>(%)</th>
-    </tr>
-  `;
+  if (currentSeg === "mnp") {
+    renderMNPMode(zoneF, searchRaw, headingText, subMetaText);
+  } else if (currentSeg === "td") {
+    renderTeledensityMode(zoneF, searchRaw, baseType, baseTag, headingText, subMetaText);
+  } else {
+    renderMainMobilityMode(view, zoneF, searchRaw, baseType, baseTag, unitShort, headingText, subMetaText);
+  }
+}
 
-  // Pan India Total (identical between Circle and State/UT sums in 2026, exact from Circles in 2025)
-  const panRaw = sumBuckets(Object.keys(CIRCLE_DATA).map(c => getCircleNumbers(c, currentTech)));
-  const panM = computeMetrics(panRaw, period);
+/* --- MODE A: TOTAL BASE / MOBILE / M2M (BIFURCATED JIO • AIRTEL • VI • GOVT • INDUSTRY) --- */
+function renderMainMobilityMode(view, zoneF, searchRaw, baseType, baseTag, unitShort, headingText, subMetaText) {
+  const tableEl = document.getElementById('mainTable');
+  tableEl.classList.remove('compact-table');
 
-  // KPI Strip (5 cards including Industry Total)
+  let allItems = [];
+  if (view === "circle") {
+    allItems = Object.keys(CIRCLE_MOB).map(name => {
+      const vNov = VLR_NOV[name];
+      const subExtra = baseType === "vlr"
+        ? `VLR% Jio:${vNov.jio.toFixed(0)} | Air:${vNov.air.toFixed(0)} | Vi:${vNov.vi.toFixed(0)}`
+        : `MNP: ${(MNP_LSA[name][1]/1e5).toFixed(2)}L`;
+      return {
+        name,
+        circle: name,
+        subTag: subExtra,
+        oppHtml: "",
+        zone: CIRCLE_ZONE[name],
+        metrics: computeMoMMetrics(extractBucket(CIRCLE_MOB[name], currentSeg, baseType, name, null))
+      };
+    });
+  } else {
+    allItems = STATE_TO_CIRCLE.map(st => {
+      const td = TELEDENSITY[st.state];
+      const opp = td < 100 ? (100 - td).toFixed(1) : null;
+      const vNov = VLR_NOV[st.circle];
+      const subText = baseType === "vlr"
+        ? `${st.excelCircle} • VLR Jio:${vNov.jio.toFixed(0)}% Air:${vNov.air.toFixed(0)}%`
+        : `Circle: ${st.excelCircle} • TD: ${td.toFixed(1)}%`;
+      return {
+        name: st.state,
+        circle: st.circle,
+        stObj: st,
+        subTag: subText,
+        oppHtml: opp
+          ? `<span class="opp-badge opp-high">Opp ${opp}%</span>`
+          : `<span class="opp-badge opp-sat">TD ${td.toFixed(0)}%</span>`,
+        zone: st.zone,
+        metrics: computeMoMMetrics(extractBucket(STATE_MOB[st.state], currentSeg, baseType, st.circle, st.state))
+      };
+    });
+  }
+
+  const filteredItems = allItems.filter(it => {
+    if (zoneF !== "ALL" && it.zone !== zoneF) return false;
+    if (!searchRaw) return true;
+    return view === "state"
+      ? matchesSearchState(it.stObj, searchRaw)
+      : matchesSearchCircle(it.name, searchRaw);
+  });
+
+  const isFiltered = (zoneF !== "ALL" || searchRaw.length > 0);
+  const scopeTitle = getScopeDescription(view, zoneF, searchRaw, filteredItems);
+
+  const activeBucket = filteredItems.length > 0
+    ? sumBuckets(filteredItems.map(it => it.metrics.raw))
+    : { oct: {jio:0,air:0,vi:0,bsnl:0,mtnl:0,govt:0,tot:0}, nov: {jio:0,air:0,vi:0,bsnl:0,mtnl:0,govt:0,tot:0} };
+  const activeM = computeMoMMetrics(activeBucket);
+
+  // Sync Pie Charts dynamically to Active Scope
+  const pieInfo = buildMobilityPieInfo(activeBucket, scopeTitle, baseTag);
+  document.getElementById('chartsHeading').textContent = pieInfo.heading;
+  document.getElementById('chartScopeBadge').textContent = `Live Scope: ${pieInfo.scopeLabel}`;
+  document.getElementById('chartsGrid').innerHTML = pieInfo.specs.map(buildChartPanelHtml).join('');
+
+  // 6th Indicator Card (VLR% / Tele-density / MNP)
+  let indicatorCard;
+  if (baseType === "vlr") {
+    const cmsBucket = filteredItems.length > 0
+      ? sumBuckets(filteredItems.map(it => extractBucket(view === "circle" ? CIRCLE_MOB[it.name] : STATE_MOB[it.name], currentSeg, "cms", it.circle, view === "state" ? it.name : null)))
+      : activeBucket;
+    const indVlrRatio = cmsBucket.nov.tot > 0 ? (activeBucket.nov.tot / cmsBucket.nov.tot * 100) : 0;
+    const jioVlrRatio = cmsBucket.nov.jio > 0 ? (activeBucket.nov.jio / cmsBucket.nov.jio * 100) : 0;
+    const airVlrRatio = cmsBucket.nov.air > 0 ? (activeBucket.nov.air / cmsBucket.nov.air * 100) : 0;
+    indicatorCard = {
+      title: `Active Peak VLR%`,
+      val: `${indVlrRatio.toFixed(1)}%`,
+      shareTag: "Industry",
+      sub: `Jio: ${jioVlrRatio.toFixed(1)}% • Air: ${airVlrRatio.toFixed(1)}%`,
+      cls: "neu", boxCls: "kpi-mnp"
+    };
+  } else if (view === "state") {
+    const avgTd = filteredItems.length === 1
+      ? TELEDENSITY[filteredItems[0].name]
+      : (isFiltered && filteredItems.length > 0
+          ? filteredItems.reduce((a, x) => a + TELEDENSITY[x.name], 0) / filteredItems.length
+          : TELEDENSITY["INDIA"]);
+    const under100Cnt = filteredItems.filter(x => TELEDENSITY[x.name] < 100).length;
+    indicatorCard = {
+      title: filteredItems.length === 1 ? "State Tele-density" : (isFiltered ? "Avg Tele-density" : "India Tele-density"),
+      val: `${avgTd.toFixed(2)}%`,
+      shareTag: avgTd < 100 ? "Opp" : "≥100%",
+      sub: filteredItems.length === 1
+        ? (avgTd < 100 ? `Opp Gap: ${(100 - avgTd).toFixed(2)}%` : "Multi-SIM Market")
+        : `${under100Cnt} of ${filteredItems.length} States < 100%`,
+      cls: "neu", boxCls: "kpi-mnp"
+    };
+  } else {
+    let mnpNovScope = 0, mnpOctScope = 0;
+    new Set(filteredItems.map(it => it.circle)).forEach(c => {
+      if (MNP_LSA[c]) { mnpOctScope += MNP_LSA[c][0]; mnpNovScope += MNP_LSA[c][1]; }
+    });
+    const mnpPctScope = mnpOctScope > 0 ? ((mnpNovScope - mnpOctScope) / mnpOctScope) * 100 : 0;
+    indicatorCard = {
+      title: "MNP (Part 3 • Within)",
+      val: `${(mnpNovScope/1e6).toFixed(2)} Mn`,
+      shareTag: "Churn",
+      sub: `MoM: ${((mnpNovScope-mnpOctScope)/1e6).toFixed(2)}M (${mnpPctScope.toFixed(1)}%)`,
+      cls: "neu", boxCls: "kpi-mnp"
+    };
+  }
+
+  const fmtSubMoM = (abs, pct) => `MoM: ${fmtAbsText(abs)} (${pct !== null ? (pct>=0?'+':'')+pct.toFixed(2)+'%' : '-'})`;
+  const shortScope = scopeTitle.length > 18 ? "Selected" : scopeTitle;
   const kpiCards = [
     {
-      title: `Pan India Industry (${absUnit})`,
-      val: fmtBaseText(panM.indBase),
-      sub: `${pTag}: ${fmtAbsText(panM.indAbs)} (${panM.indPct !== null ? (panM.indPct>=0?'+':'')+panM.indPct.toFixed(1)+'%' : '—'})`,
-      cls: (panM.indAbs||0) >= 0 ? "pos" : "neg",
-      boxCls: "kpi-ind"
+      title: `${shortScope} Industry (${unitShort})`,
+      val: fmtBaseText(activeM.indBase),
+      shareTag: "100%",
+      sub: fmtSubMoM(activeM.indAbs, activeM.indPct),
+      cls: (activeM.indAbs||0) >= 0 ? "pos" : "neg", boxCls: "kpi-ind"
     },
     {
-      title: `Pan India Jio Base (${absUnit})`,
-      val: fmtBaseText(panM.jioBase),
-      sub: `Share: ${fmtShareText(panM.jioShare)}`,
-      cls: "neu",
-      boxCls: "kpi-jio"
+      title: `Reliance Jio (${unitShort})`,
+      val: fmtBaseText(activeM.jioBase),
+      shareTag: fmtShareText(activeM.jioShare),
+      sub: fmtSubMoM(activeM.jioAbs, activeM.jioPct),
+      cls: (activeM.jioAbs||0) >= 0 ? "pos" : "neg", boxCls: "kpi-jio"
     },
     {
-      title: `Jio ${pTag} Growth`,
-      val: fmtAbsText(panM.jioAbs) + (unitMode==="lacs" ? " L" : ""),
-      sub: panM.jioPct !== null ? `${panM.jioPct>=0?'+':''}${panM.jioPct.toFixed(1)}%` : "—",
-      cls: (panM.jioAbs||0) >= 0 ? "pos" : "neg",
-      boxCls: "kpi-jio"
+      title: `Bharti Airtel (${unitShort})`,
+      val: fmtBaseText(activeM.airBase),
+      shareTag: fmtShareText(activeM.airShare),
+      sub: fmtSubMoM(activeM.airAbs, activeM.airPct),
+      cls: (activeM.airAbs||0) >= 0 ? "pos" : "neg", boxCls: "kpi-air"
     },
     {
-      title: `Pvt Others ${pTag}`,
-      val: fmtAbsText(panM.pvtAbs) + (unitMode==="lacs" ? " L" : ""),
-      sub: panM.pvtPct !== null ? `${panM.pvtPct>=0?'+':''}${panM.pvtPct.toFixed(1)}%` : "No Pvt Base",
-      cls: panM.pvtAbs === 0 ? "neu" : (panM.pvtAbs > 0 ? "pos" : "neg"),
-      boxCls: "kpi-pvt"
+      title: `Vi / Vodafone Idea (${unitShort})`,
+      val: fmtBaseText(activeM.viBase),
+      shareTag: fmtShareText(activeM.viShare),
+      sub: fmtSubMoM(activeM.viAbs, activeM.viPct),
+      cls: (activeM.viAbs||0) >= 0 ? "pos" : "neg", boxCls: "kpi-vi"
     },
     {
-      title: `Govt (BSNL+MTNL) ${pTag}`,
-      val: fmtAbsText(panM.govtAbs) + (unitMode==="lacs" ? " L" : ""),
-      sub: panM.govtPct !== null ? `${panM.govtPct>=0?'+':''}${panM.govtPct.toFixed(1)}%` : "No Govt Base",
-      cls: panM.govtAbs === 0 ? "neu" : (panM.govtAbs > 0 ? "pos" : "neg"),
-      boxCls: "kpi-gov"
-    }
+      title: `Govt / BSNL+MTNL (${unitShort})`,
+      val: fmtBaseText(activeM.govtBase),
+      shareTag: fmtShareText(activeM.govtShare),
+      sub: fmtSubMoM(activeM.govtAbs, activeM.govtPct),
+      cls: (activeM.govtAbs||0) >= 0 ? "pos" : "neg", boxCls: "kpi-gov"
+    },
+    indicatorCard
   ];
   document.getElementById('kpiStrip').innerHTML = kpiCards.map(k => `
     <div class="kpi-box ${k.boxCls}">
       <div class="kpi-title">${k.title}</div>
-      <div class="kpi-val">${k.val}</div>
+      <div class="kpi-val"><span>${k.val}</span><span class="kpi-share-tag">${k.shareTag}</span></div>
       <div class="kpi-sub ${k.cls}">${k.sub}</div>
     </div>
   `).join('');
 
-  // Build Row Objects
-  let items = [];
-  if (view === "circle") {
-    items = Object.keys(CIRCLE_DATA).map(name => ({
-      name,
-      subTag: "",
-      zone: CIRCLE_ZONE[name],
-      metrics: computeMetrics(getCircleNumbers(name, currentTech), period)
-    }));
-  } else {
-    items = STATE_TO_CIRCLE.map(st => ({
-      name: st.state,
-      subTag: `Circle: ${st.excelLabel || st.circle}`,
-      zone: st.zone,
-      metrics: computeMetrics(getStateNumbers(st, currentTech), period)
-    }));
-  }
+  // Bifurcated 20-Column Table Header
+  const bUp = baseType.toUpperCase();
+  document.getElementById('tableHead').innerHTML = `
+    <tr>
+      <th rowspan="2">${view === "circle" ? "Circle / LSA" : "State / UT"}</th>
+      <th colspan="4" class="group-head grp-jio">Reliance Jio (${bUp})</th>
+      <th colspan="4" class="group-head grp-air grp-sep">Bharti Airtel (${bUp})</th>
+      <th colspan="4" class="group-head grp-vi grp-sep">Vi / Vodafone Idea (${bUp})</th>
+      <th colspan="4" class="group-head grp-gov grp-sep">Govt / BSNL+MTNL (${bUp})</th>
+      <th colspan="3" class="group-head grp-ind ind-sep">Total Industry (${bUp})</th>
+    </tr>
+    <tr>
+      <th class="grp-jio">Base<br>(${unitShort})</th>
+      <th class="grp-jio">Share<br>(%)</th>
+      <th class="grp-jio">MoM Abs<br>(${unitShort})</th>
+      <th class="grp-jio">MoM<br>(%)</th>
+      <th class="grp-air grp-sep">Base<br>(${unitShort})</th>
+      <th class="grp-air">Share<br>(%)</th>
+      <th class="grp-air">MoM Abs<br>(${unitShort})</th>
+      <th class="grp-air">MoM<br>(%)</th>
+      <th class="grp-vi grp-sep">Base<br>(${unitShort})</th>
+      <th class="grp-vi">Share<br>(%)</th>
+      <th class="grp-vi">MoM Abs<br>(${unitShort})</th>
+      <th class="grp-vi">MoM<br>(%)</th>
+      <th class="grp-gov grp-sep">Base<br>(${unitShort})</th>
+      <th class="grp-gov">Share<br>(%)</th>
+      <th class="grp-gov">MoM Abs<br>(${unitShort})</th>
+      <th class="grp-gov">MoM<br>(%)</th>
+      <th class="grp-ind-sub ind-sep">Base<br>(${unitShort})</th>
+      <th class="grp-ind-sub">MoM Abs<br>(${unitShort})</th>
+      <th class="grp-ind-sub">MoM<br>(%)</th>
+    </tr>
+  `;
 
-  // Compute Top 3 & Bot 3 Sets across ALL valid data rows
-  const rankKeys = ["jioBase","jioShare","jioAbs","jioPct","pvtAbs","pvtPct","govtAbs","govtPct","indBase","indAbs","indPct"];
+  // Top 3 / Bot 3 Ranking across ALL items
+  const rankKeys = [
+    "jioBase","jioShare","jioAbs","jioPct",
+    "airBase","airShare","airAbs","airPct",
+    "viBase","viShare","viAbs","viPct",
+    "govtBase","govtShare","govtAbs","govtPct",
+    "indBase","indAbs","indPct"
+  ];
   const top3Sets = {}, bot3Sets = {};
   for (const k of rankKeys) {
-    const valid = items
+    const valid = allItems
       .filter(it => it.metrics[k] !== null && it.metrics[k] !== undefined && Number.isFinite(it.metrics[k]))
       .sort((a, b) => b.metrics[k] - a.metrics[k]);
-    if (valid.length >= 6) {
-      top3Sets[k] = new Set(valid.slice(0, 3).map(x => x.name));
-      bot3Sets[k] = new Set(valid.slice(-3).map(x => x.name));
-    } else if (valid.length >= 2) {
-      const half = Math.min(3, Math.floor(valid.length / 2));
-      top3Sets[k] = new Set(valid.slice(0, half).map(x => x.name));
-      bot3Sets[k] = new Set(valid.slice(-half).map(x => x.name));
-    } else {
-      top3Sets[k] = new Set();
-      bot3Sets[k] = new Set();
-    }
+    top3Sets[k] = new Set(valid.slice(0, 3).map(x => x.name));
+    bot3Sets[k] = new Set(valid.slice(-3).map(x => x.name));
   }
 
-  // Build Rows for BOTH DOM Table AND Exact Screenshot Canvas
-  const snapshotRows = [];
-  const tbody = document.getElementById('tableBody');
-  let html = "";
-
   const buildCellSpecs = (m, rowName, isSummary=false) => {
-    const rankCls = (key) => {
-      if (isSummary || m[key] === null || m[key] === undefined) return "";
-      if (top3Sets[key].has(rowName)) return "top3";
-      if (bot3Sets[key].has(rowName)) return "bot3";
-      return "";
+    const rCls = (key, extra="") => {
+      let c = extra;
+      if (!isSummary && m[key] !== null && m[key] !== undefined) {
+        if (top3Sets[key].has(rowName)) c += " top3";
+        else if (bot3Sets[key].has(rowName)) c += " bot3";
+      }
+      return c.trim();
     };
     const isTop = (key) => !isSummary && top3Sets[key].has(rowName);
     const pctCell = (key) => {
       const allowTri = !isSummary || (m[key] !== null && m[key] < 0);
       const p = fmtPctParts(m[key], isTop(key), allowTri);
-      return { cls: rankCls(key), html: fmtPctHtml(m[key], isTop(key), allowTri), text: p.text, tri: p.tri, triType: p.triType };
+      return { cls: rCls(key), html: fmtPctHtml(m[key], isTop(key), allowTri), text: p.text, tri: p.tri, triType: p.triType };
     };
     return [
-      { cls: rankCls('jioBase'),  html: fmtBaseHtml(m.jioBase),  text: fmtBaseText(m.jioBase) },
-      { cls: rankCls('jioShare'), html: fmtShareHtml(m.jioShare), text: fmtShareText(m.jioShare) },
-      { cls: rankCls('jioAbs'),   html: fmtAbsHtml(m.jioAbs),    text: fmtAbsText(m.jioAbs) },
+      // Jio
+      { cls: rCls('jioBase'),  html: fmtBaseText(m.jioBase),  text: fmtBaseText(m.jioBase) },
+      { cls: rCls('jioShare'), html: fmtShareText(m.jioShare), text: fmtShareText(m.jioShare) },
+      { cls: rCls('jioAbs'),   html: fmtAbsText(m.jioAbs),    text: fmtAbsText(m.jioAbs) },
       pctCell('jioPct'),
-      { cls: rankCls('pvtAbs'),   html: fmtAbsHtml(m.pvtAbs),    text: fmtAbsText(m.pvtAbs) },
-      pctCell('pvtPct'),
-      { cls: rankCls('govtAbs'),  html: fmtAbsHtml(m.govtAbs),   text: fmtAbsText(m.govtAbs) },
+      // Bharti Airtel
+      { cls: rCls('airBase', 'grp-sep'), html: fmtBaseText(m.airBase), text: fmtBaseText(m.airBase), grpSep: true },
+      { cls: rCls('airShare'), html: fmtShareText(m.airShare), text: fmtShareText(m.airShare) },
+      { cls: rCls('airAbs'),   html: fmtAbsText(m.airAbs),    text: fmtAbsText(m.airAbs) },
+      pctCell('airPct'),
+      // Vi
+      { cls: rCls('viBase', 'grp-sep'), html: fmtBaseText(m.viBase), text: fmtBaseText(m.viBase), grpSep: true },
+      { cls: rCls('viShare'), html: fmtShareText(m.viShare), text: fmtShareText(m.viShare) },
+      { cls: rCls('viAbs'),   html: fmtAbsText(m.viAbs),    text: fmtAbsText(m.viAbs) },
+      pctCell('viPct'),
+      // Govt
+      { cls: rCls('govtBase', 'grp-sep'), html: fmtBaseText(m.govtBase), text: fmtBaseText(m.govtBase), grpSep: true },
+      { cls: rCls('govtShare'), html: fmtShareText(m.govtShare), text: fmtShareText(m.govtShare) },
+      { cls: rCls('govtAbs'),   html: fmtAbsText(m.govtAbs),    text: fmtAbsText(m.govtAbs) },
       pctCell('govtPct'),
-      { cls: rankCls('indBase') + ' col-ind-start', html: fmtBaseHtml(m.indBase), text: fmtBaseText(m.indBase), indStart: true },
-      { cls: rankCls('indAbs'),   html: fmtAbsHtml(m.indAbs),    text: fmtAbsText(m.indAbs) },
+      // Total Industry
+      { cls: rCls('indBase', 'ind-sep'), html: fmtBaseText(m.indBase), text: fmtBaseText(m.indBase), indSep: true },
+      { cls: rCls('indAbs'),   html: fmtAbsText(m.indAbs),    text: fmtAbsText(m.indAbs) },
       pctCell('indPct')
     ];
   };
 
-  // Pan India Total Row
-  const panCells = buildCellSpecs(panM, "Pan India Total", true);
-  html += `<tr class="pan-row" onclick="openDetail('Pan India Total', 'pan')">
-    <td class="name-cell">Pan India Total</td>
-    ${panCells.map(c => `<td class="${c.cls}">${c.html}</td>`).join('')}
-  </tr>`;
-  snapshotRows.push({ type: "pan", label: "Pan India Total", subTag: "", cells: panCells });
+  let html = "";
+  const snapRows = [];
 
-  // Zones
-  for (const zone of ZONE_ORDER) {
-    if (zoneF !== "ALL" && zoneF !== zone) continue;
-    const zItems = items.filter(it => it.zone === zone && (!search || it.name.toLowerCase().includes(search) || it.subTag.toLowerCase().includes(search)));
-    if (zItems.length === 0) continue;
-
-    html += `<tr class="zone-row"><td colspan="12">${zone}</td></tr>`;
-    snapshotRows.push({ type: "zone", label: zone });
-
-    for (const it of zItems) {
-      const safeName = it.name.replace(/'/g, "\\'");
-      const cells = buildCellSpecs(it.metrics, it.name, false);
-      html += `<tr class="data-row" onclick="openDetail('${safeName}', '${view}')">
-        <td class="name-cell">${it.name}${it.subTag ? `<span class="circle-tag">${it.subTag}</span>` : ""}</td>
-        ${cells.map(c => `<td class="${c.cls}">${c.html}</td>`).join('')}
-      </tr>`;
-      snapshotRows.push({ type: "data", label: it.name, subTag: it.subTag, cells });
-    }
-
-    // Zone Subtotal
-    let subRaw;
-    if (view === "state" && period === "mom") {
-      // Exact sum of all States/UTs in this Zone from 2026.pdf!
-      const allZStates = items.filter(it => it.zone === zone).map(it => it.metrics.raw);
-      subRaw = sumBuckets(allZStates);
-    } else {
-      // Exact sum of Circles in this Zone (matches 2025 + 2026 YoY & Circle MoM)
-      const zCircles = Object.keys(CIRCLE_DATA).filter(c => CIRCLE_ZONE[c] === zone).map(c => getCircleNumbers(c, currentTech));
-      subRaw = sumBuckets(zCircles);
-    }
-    const subM = computeMetrics(subRaw, period);
-    const subCells = buildCellSpecs(subM, zone + " Subtotal", true);
-    html += `<tr class="subtotal-row" onclick="openDetail('${zone} Subtotal', 'zone:${zone}')">
-      <td class="name-cell">${zone} Subtotal</td>
-      ${subCells.map(c => `<td class="${c.cls}">${c.html}</td>`).join('')}
-    </tr>`;
-    snapshotRows.push({ type: "subtotal", label: `${zone} Subtotal`, subTag: "", cells: subCells });
+  if (filteredItems.length === 0) {
+    html = `<tr class="empty-row"><td colspan="20">No States or Circles matched "${searchRaw}". Try clearing search or selecting All Zones.</td></tr>`;
+    document.getElementById('tableBody').innerHTML = html;
+    renderSnapshot = { mode: "mobility", view, baseType, baseTag, unitShort, headingText, subMetaText, kpiCards, pieInfo, rows: [] };
+    return;
   }
 
-  tbody.innerHTML = html;
+  const topLabel = isFiltered ? `Selected Total (${scopeTitle})` : "Pan India Total";
+  const topCells = buildCellSpecs(activeM, topLabel, true);
+  html += `<tr class="pan-row" onclick="openDetail('${topLabel.replace(/'/g,"\\'")}','active')">
+    <td class="name-cell">${topLabel}</td>
+    ${topCells.map(c => `<td class="${c.cls}">${c.html}</td>`).join('')}
+  </tr>`;
+  snapRows.push({ type: "pan", label: topLabel, subTag: "", cells: topCells });
 
-  // Save exact snapshot for Screenshot & Share Picture
+  for (const zone of ZONE_ORDER) {
+    if (zoneF !== "ALL" && zoneF !== zone) continue;
+    const zItems = filteredItems.filter(it => it.zone === zone);
+    if (zItems.length === 0) continue;
+
+    html += `<tr class="zone-row"><td colspan="20">${zone} Zone</td></tr>`;
+    snapRows.push({ type: "zone", label: `${zone} Zone` });
+
+    for (const it of zItems) {
+      const safe = it.name.replace(/'/g, "\\'");
+      const cells = buildCellSpecs(it.metrics, it.name, false);
+      html += `<tr class="data-row" onclick="openDetail('${safe}','${view}')">
+        <td class="name-cell">${it.name}${it.oppHtml}<span class="sub-tag">${it.subTag}</span></td>
+        ${cells.map(c => `<td class="${c.cls}">${c.html}</td>`).join('')}
+      </tr>`;
+      snapRows.push({ type: "data", label: it.name, subTag: it.subTag, cells });
+    }
+
+    const subM = computeMoMMetrics(sumBuckets(zItems.map(it => it.metrics.raw)));
+    const subLabel = searchRaw ? `${zone} Filtered Subtotal` : `${zone} Subtotal`;
+    const subCells = buildCellSpecs(subM, subLabel, true);
+    html += `<tr class="subtotal-row" onclick="openDetail('${subLabel.replace(/'/g,"\\'")}','zone:${zone}')">
+      <td class="name-cell">${subLabel}</td>
+      ${subCells.map(c => `<td class="${c.cls}">${c.html}</td>`).join('')}
+    </tr>`;
+    snapRows.push({ type: "subtotal", label: subLabel, subTag: "", cells: subCells });
+  }
+
+  document.getElementById('tableBody').innerHTML = html;
+  window.__lastActiveBucket = activeBucket;
   renderSnapshot = {
-    view, period, pTag, absUnit, headingText, subMetaText,
-    kpiCards, rows: snapshotRows
+    mode: "mobility", view, baseType, baseTag, unitShort, headingText, subMetaText,
+    kpiCards, pieInfo, rows: snapRows
   };
 }
 
+/* --- MODE B: PART 3 MNP (CIRCLE WISE MoM • SYNCED PIE CHARTS) --- */
+function renderMNPMode(zoneF, searchRaw, headingText, subMetaText) {
+  const tableEl = document.getElementById('mainTable');
+  tableEl.classList.add('compact-table');
+  const unitShort = getUnitShort();
+
+  const allIndiaNov = Object.values(MNP_LSA).reduce((a, v) => a + v[1], 0);
+  const allItems = Object.keys(MNP_LSA).map(c => {
+    const oct = MNP_LSA[c][0], nov = MNP_LSA[c][1], diff = nov - oct;
+    const pct = (diff / oct) * 100;
+    const share = (nov / allIndiaNov) * 100;
+    const mobBase = CIRCLE_MOB[c].mob.tot[1];
+    const intensity = (nov / mobBase) * 100;
+    return { name: c, zone: CIRCLE_ZONE[c], traiZ: MNP_TRAI_ZONE[c], oct, nov, diff, pct, share, intensity, mobBase };
+  });
+
+  const filtered = allItems.filter(it => (zoneF === "ALL" || it.zone === zoneF) && matchesSearchCircle(it.name, searchRaw));
+  const isFiltered = (zoneF !== "ALL" || searchRaw.length > 0);
+  const scopeTitle = getScopeDescription("circle", zoneF, searchRaw, filtered);
+
+  const totOct = filtered.reduce((a, x) => a + x.oct, 0);
+  const totNov = filtered.reduce((a, x) => a + x.nov, 0);
+  const totDiff = totNov - totOct;
+  const totPct = totOct > 0 ? (totDiff / totOct) * 100 : 0;
+  const z1Nov = filtered.filter(x => x.traiZ === "Zone-I").reduce((a, x) => a + x.nov, 0);
+  const z2Nov = filtered.filter(x => x.traiZ === "Zone-II").reduce((a, x) => a + x.nov, 0);
+  const mobTotNov = filtered.reduce((a, x) => a + x.mobBase, 0);
+  const sortedByVol = [...filtered].sort((a, b) => b.nov - a.nov);
+  const topCircle = sortedByVol[0];
+
+  const mnpFmt = (v) => (v / 1e6).toFixed(2) + " Mn";
+  const top4 = sortedByVol.slice(0, 4);
+  const rest = sortedByVol.slice(4).reduce((a, x) => a + x.nov, 0);
+  const topColors = ["#0b1b3f", "#dc2626", "#047857", "#f59e0b"];
+  const circleSlices = top4.map((x, idx) => ({ label: x.name, val: x.nov, color: topColors[idx] }));
+  if (rest > 0) circleSlices.push({ label: `Other ${sortedByVol.length - 4} Circles`, val: rest, color: "#94a3b8" });
+
+  const pieInfo = {
+    heading: `📊 MNP Request Distribution • ${scopeTitle}`,
+    scopeLabel: scopeTitle,
+    specs: [
+      {
+        title: isFiltered ? "Selection Share of All-India MNP" : "TRAI MNP Zone Split",
+        subtitle: `${scopeTitle} • Nov-26`,
+        centerTop: (totNov / 1e6).toFixed(2) + "M",
+        centerBottom: isFiltered ? "Selected MNP" : "All India MNP",
+        valFormatter: mnpFmt,
+        slices: isFiltered
+          ? [
+              { label: scopeTitle, val: totNov, color: "#1d4ed8" },
+              { label: "Rest of India MNP", val: Math.max(0, allIndiaNov - totNov), color: "#cbd5e1" }
+            ]
+          : [
+              { label: "Zone-I (North & West)", val: z1Nov, color: "#1d4ed8" },
+              { label: "Zone-II (South & East)", val: z2Nov, color: "#f59e0b" }
+            ]
+      },
+      {
+        title: filtered.length === 1 ? "Oct-26 vs Nov-26 Porting" : "Circle Share within Selection",
+        subtitle: `${scopeTitle} • Nov-26`,
+        centerTop: filtered.length === 1 ? `${totPct >= 0 ? '+' : ''}${totPct.toFixed(1)}%` : `${totNov > 0 ? ((top4.reduce((a,x)=>a+x.nov,0)/totNov)*100).toFixed(0) : 0}%`,
+        centerBottom: filtered.length === 1 ? "MoM Change" : (sortedByVol.length > 4 ? "Top 4 Share" : "100% Selected"),
+        valFormatter: mnpFmt,
+        slices: filtered.length === 1
+          ? [
+              { label: "Oct-26 Requests", val: totOct, color: "#94a3b8" },
+              { label: "Nov-26 Requests", val: totNov, color: "#1d4ed8" }
+            ]
+          : circleSlices
+      }
+    ]
+  };
+  document.getElementById('chartsHeading').textContent = pieInfo.heading;
+  document.getElementById('chartScopeBadge').textContent = `Live Scope: ${scopeTitle}`;
+  document.getElementById('chartsGrid').innerHTML = pieInfo.specs.map(buildChartPanelHtml).join('');
+
+  const kpiCards = [
+    { title: `${isFiltered ? "Selected" : "All-India"} MNP (Nov-26)`, val: `${(totNov/1e6).toFixed(2)} Mn`, shareTag: `${(totNov/allIndiaNov*100).toFixed(1)}%`, sub: `${fmtBaseText(totNov)} ${unitShort}`, cls: "neu", boxCls: "kpi-vi" },
+    { title: `MNP MoM Change`, val: `${(totDiff/1e6).toFixed(2)} Mn`, shareTag: `${totPct.toFixed(1)}%`, sub: `vs Oct-26 (${(totOct/1e6).toFixed(2)}M)`, cls: totDiff >= 0 ? "pos" : "neg", boxCls: "kpi-ind" },
+    { title: `TRAI Zone-I (Nov-26)`, val: `${(z1Nov/1e6).toFixed(2)} Mn`, shareTag: `${totNov > 0 ? (z1Nov/totNov*100).toFixed(1) : 0}%`, sub: `of Selection MNP`, cls: "neu", boxCls: "kpi-jio" },
+    { title: `TRAI Zone-II (Nov-26)`, val: `${(z2Nov/1e6).toFixed(2)} Mn`, shareTag: `${totNov > 0 ? (z2Nov/totNov*100).toFixed(1) : 0}%`, sub: `of Selection MNP`, cls: "neu", boxCls: "kpi-mnp" },
+    { title: `Highest MNP Circle`, val: topCircle ? topCircle.name : "-", shareTag: topCircle ? `${(topCircle.nov/1e6).toFixed(2)}M` : "-", sub: topCircle ? `Churn Intensity: ${mobTotNov>0?(totNov/mobTotNov*100).toFixed(2):0}%` : "No matches", cls: "neu", boxCls: "kpi-air" }
+  ];
+  document.getElementById('kpiStrip').innerHTML = kpiCards.map(k => `
+    <div class="kpi-box ${k.boxCls}">
+      <div class="kpi-title">${k.title}</div>
+      <div class="kpi-val"><span>${k.val}</span><span class="kpi-share-tag">${k.shareTag}</span></div>
+      <div class="kpi-sub ${k.cls}">${k.sub}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('tableHead').innerHTML = `
+    <tr>
+      <th>Circle / LSA</th>
+      <th class="grp-mnp">TRAI Zone</th>
+      <th class="grp-mnp">Oct-26 MNP (${unitShort})</th>
+      <th class="grp-mnp">Nov-26 MNP (${unitShort})</th>
+      <th class="grp-ind-sub">MoM Abs (${unitShort})</th>
+      <th class="grp-ind-sub">MoM Growth (%)</th>
+      <th class="grp-jio">Share of India MNP (%)</th>
+      <th class="grp-gov">MNP % of Mobile Base</th>
+    </tr>
+  `;
+
+  const rankKeys = ["nov", "diff", "pct", "intensity"];
+  const top3 = {}, bot3 = {};
+  for (const k of rankKeys) {
+    const sorted = [...allItems].sort((a,b) => b[k] - a[k]);
+    top3[k] = new Set(sorted.slice(0, 3).map(x => x.name));
+    bot3[k] = new Set(sorted.slice(-3).map(x => x.name));
+  }
+
+  let html = "";
+  const snapRows = [];
+  if (filtered.length === 0) {
+    document.getElementById('tableBody').innerHTML = `<tr class="empty-row"><td colspan="8">No Circles matched "${searchRaw}".</td></tr>`;
+    renderSnapshot = { mode: "mnp", unitShort, headingText, subMetaText, kpiCards, pieInfo, rows: [] };
+    return;
+  }
+
+  const makeCells = (row, isSum=false) => {
+    const rc = (k) => isSum ? "" : (top3[k]?.has(row.name) ? "top3" : (bot3[k]?.has(row.name) ? "bot3" : ""));
+    const pctP = fmtPctParts(row.pct, !isSum && top3.pct.has(row.name), !isSum || row.pct < 0);
+    return [
+      { cls: "", html: row.traiZ, text: row.traiZ },
+      { cls: "", html: fmtBaseText(row.oct), text: fmtBaseText(row.oct) },
+      { cls: rc("nov"), html: fmtBaseText(row.nov), text: fmtBaseText(row.nov) },
+      { cls: rc("diff"), html: fmtAbsText(row.diff), text: fmtAbsText(row.diff) },
+      { cls: rc("pct"), html: fmtPctHtml(row.pct, !isSum && top3.pct.has(row.name), !isSum || row.pct < 0), text: pctP.text, tri: pctP.tri, triType: pctP.triType },
+      { cls: "", html: row.share.toFixed(1) + "%", text: row.share.toFixed(1) + "%" },
+      { cls: rc("intensity"), html: row.intensity.toFixed(2) + "%", text: row.intensity.toFixed(2) + "%" }
+    ];
+  };
+
+  const topLabel = isFiltered ? `Selected Total (${scopeTitle})` : "Pan India Total";
+  const panCells = makeCells({ name: topLabel, traiZ: isFiltered ? "Filtered" : "Z-I + Z-II", oct: totOct, nov: totNov, diff: totDiff, pct: totPct, share: (totNov/allIndiaNov)*100, intensity: mobTotNov>0?(totNov/mobTotNov)*100:0 }, true);
+  html += `<tr class="pan-row"><td class="name-cell">${topLabel}</td>${panCells.map(c=>`<td class="${c.cls}">${c.html}</td>`).join('')}</tr>`;
+  snapRows.push({ type: "pan", label: topLabel, cells: panCells });
+
+  for (const zone of ZONE_ORDER) {
+    if (zoneF !== "ALL" && zoneF !== zone) continue;
+    const zItems = filtered.filter(it => it.zone === zone);
+    if (!zItems.length) continue;
+
+    html += `<tr class="zone-row"><td colspan="8">${zone} Zone</td></tr>`;
+    snapRows.push({ type: "zone", label: `${zone} Zone` });
+
+    for (const it of zItems) {
+      const cells = makeCells(it, false);
+      html += `<tr class="data-row" onclick="openDetail('${it.name.replace(/'/g,"\\'")}','circle')"><td class="name-cell">${it.name}</td>${cells.map(c=>`<td class="${c.cls}">${c.html}</td>`).join('')}</tr>`;
+      snapRows.push({ type: "data", label: it.name, cells });
+    }
+
+    const zo = zItems.reduce((a,x)=>a+x.oct,0), zn = zItems.reduce((a,x)=>a+x.nov,0);
+    const zmob = zItems.reduce((a,x)=>a+x.mobBase,0);
+    const subLabel = searchRaw ? `${zone} Filtered Subtotal` : `${zone} Subtotal`;
+    const subCells = makeCells({ name: subLabel, traiZ: "-", oct: zo, nov: zn, diff: zn-zo, pct: zo>0?(zn-zo)/zo*100:0, share: zn/allIndiaNov*100, intensity: zmob>0?zn/zmob*100:0 }, true);
+    html += `<tr class="subtotal-row"><td class="name-cell">${subLabel}</td>${subCells.map(c=>`<td class="${c.cls}">${c.html}</td>`).join('')}</tr>`;
+    snapRows.push({ type: "subtotal", label: subLabel, cells: subCells });
+  }
+
+  document.getElementById('tableBody').innerHTML = html;
+  renderSnapshot = { mode: "mnp", unitShort, headingText, subMetaText, kpiCards, pieInfo, rows: snapRows };
+}
+
+/* --- MODE C: TELE-DENSITY & OPPORTUNITY (BIFURCATED JIO • AIRTEL • VI SHARES) --- */
+function renderTeledensityMode(zoneF, searchRaw, baseType, baseTag, headingText, subMetaText) {
+  const tableEl = document.getElementById('mainTable');
+  tableEl.classList.add('compact-table');
+  const unitShort = getUnitShort();
+
+  const allItems = STATE_TO_CIRCLE.map(s => {
+    const td = TELEDENSITY[s.state];
+    const opp = Math.max(0, 100 - td);
+    const b = extractBucket(STATE_MOB[s.state], "mob", baseType, s.circle, s.state);
+    const jioShare = b.nov.tot > 0 ? (b.nov.jio / b.nov.tot) * 100 : 0;
+    const airShare = b.nov.tot > 0 ? (b.nov.air / b.nov.tot) * 100 : 0;
+    const viShare  = b.nov.tot > 0 ? (b.nov.vi  / b.nov.tot) * 100 : 0;
+    const status = td < 80 ? "High Opportunity" : (td < 100 ? "Growth Opportunity" : (td < 130 ? "Mature (Multi-SIM)" : "Hyper-Dense"));
+    return { name: s.state, stObj: s, circle: s.excelCircle, zone: s.zone, td, opp, jioShare, airShare, viShare, status, bucket: b };
+  }).sort((a, b) => a.td - b.td);
+
+  const filtered = allItems.filter(it => (zoneF === "ALL" || it.zone === zoneF) && matchesSearchState(it.stObj, searchRaw));
+  const scopeTitle = getScopeDescription("state", zoneF, searchRaw, filtered);
+
+  const lt80 = filtered.filter(e => e.td < 80).length;
+  const b80_100 = filtered.filter(e => e.td >= 80 && e.td < 100).length;
+  const b100_130 = filtered.filter(e => e.td >= 100 && e.td < 130).length;
+  const gt130 = filtered.filter(e => e.td >= 130).length;
+  const under100 = lt80 + b80_100;
+  const over100 = b100_130 + gt130;
+  const cntFmt = (v) => `${v} State${v === 1 ? '' : 's'}`;
+
+  const selBucket = filtered.length > 0 ? sumBuckets(filtered.map(x => x.bucket)) : null;
+  let pieInfo;
+  if (filtered.length === 1) {
+    const st = filtered[0];
+    const n = st.bucket.nov;
+    pieInfo = {
+      heading: `📊 Tele-density & Bifurcated Operator Share • ${st.name} (${baseTag})`,
+      scopeLabel: `${st.name} • ${baseTag}`,
+      specs: [
+        {
+          title: "Population Penetration vs Opportunity",
+          subtitle: `${st.name} • TD: ${st.td.toFixed(2)}%`,
+          centerTop: `${st.td.toFixed(1)}%`,
+          centerBottom: "Tele-density",
+          valFormatter: (v) => v.toFixed(2) + "%",
+          slices: st.td < 100
+            ? [
+                { label: "Current Tele-density", val: st.td, color: "#1d4ed8" },
+                { label: "Unserved Opportunity Gap", val: 100 - st.td, color: "#f59e0b" }
+              ]
+            : [
+                { label: "Base Penetration (100%)", val: 100, color: "#1d4ed8" },
+                { label: "Multi-SIM Excess (>100%)", val: st.td - 100, color: "#047857" }
+              ]
+        },
+        {
+          title: `Mobile Operator Share (${baseTag})`,
+          subtitle: `${st.name} • Nov-26`,
+          centerTop: `${st.jioShare.toFixed(1)}%`,
+          centerBottom: "Jio Share",
+          slices: [
+            { label: "Reliance Jio", val: n.jio, color: "#1d4ed8" },
+            { label: "Bharti Airtel", val: n.air, color: "#dc2626" },
+            { label: "Vi (Vodafone Idea)", val: n.vi, color: "#f59e0b" },
+            { label: "Govt (BSNL+MTNL)", val: n.govt, color: "#475569" }
+          ]
+        }
+      ]
+    };
+  } else {
+    const n = selBucket ? selBucket.nov : {jio:0,air:0,vi:0,govt:0,tot:0};
+    pieInfo = {
+      heading: `📊 Tele-density Opportunity & Operator Split • ${scopeTitle} (${baseTag})`,
+      scopeLabel: `${scopeTitle} • ${baseTag}`,
+      specs: [
+        {
+          title: "Opportunity vs Saturated States",
+          subtitle: `${scopeTitle} • Benchmark 100%`,
+          centerTop: `${under100}/${filtered.length}`,
+          centerBottom: "Under 100% TD",
+          valFormatter: cntFmt,
+          slices: [
+            { label: "Growth Opportunity (<100%)", val: under100, color: "#f59e0b" },
+            { label: "Multi-SIM / Saturated (≥100%)", val: over100, color: "#1e3a8a" }
+          ]
+        },
+        {
+          title: `Selected States Mobile Share (${baseTag})`,
+          subtitle: `${filtered.length} States/UTs • Nov-26`,
+          centerTop: n.tot > 0 ? `${(n.jio/n.tot*100).toFixed(1)}%` : "-",
+          centerBottom: "Jio Share",
+          slices: [
+            { label: "Reliance Jio", val: n.jio, color: "#1d4ed8" },
+            { label: "Bharti Airtel", val: n.air, color: "#dc2626" },
+            { label: "Vi (Vodafone Idea)", val: n.vi, color: "#f59e0b" },
+            { label: "Govt (BSNL+MTNL)", val: n.govt, color: "#475569" }
+          ]
+        }
+      ]
+    };
+  }
+  document.getElementById('chartsHeading').textContent = pieInfo.heading;
+  document.getElementById('chartScopeBadge').textContent = `Live Scope: ${pieInfo.scopeLabel}`;
+  document.getElementById('chartsGrid').innerHTML = pieInfo.specs.map(buildChartPanelHtml).join('');
+
+  const lowest = filtered[0];
+  const avgSelTd = filtered.length > 0 ? filtered.reduce((a,x)=>a+x.td,0)/filtered.length : 0;
+  const sJio = selBucket && selBucket.nov.tot > 0 ? (selBucket.nov.jio/selBucket.nov.tot*100).toFixed(1)+"%" : "-";
+  const sAir = selBucket && selBucket.nov.tot > 0 ? (selBucket.nov.air/selBucket.nov.tot*100).toFixed(1)+"%" : "-";
+  const sVi  = selBucket && selBucket.nov.tot > 0 ? (selBucket.nov.vi /selBucket.nov.tot*100).toFixed(1)+"%" : "-";
+  const kpiCards = [
+    { title: "All-India Benchmark", val: "96.33%", shareTag: "TD", sub: "3.67% Gap to 100% Benchmark", cls: "neu", boxCls: "kpi-ind" },
+    { title: "Opportunity (<100%)", val: `${under100} of ${filtered.length}`, shareTag: `${avgSelTd.toFixed(1)}%`, sub: `Highest Opp: ${lowest ? (lowest.name.startsWith("Dadra") ? "DNHDD" : lowest.name) : "-"}`, cls: "pos", boxCls: "kpi-mnp" },
+    { title: `Jio ${baseType.toUpperCase()} Share`, val: sJio, shareTag: fmtBaseText(selBucket?.nov.jio), sub: `Across ${filtered.length} State(s) (${unitShort})`, cls: "neu", boxCls: "kpi-jio" },
+    { title: `Airtel ${baseType.toUpperCase()} Share`, val: sAir, shareTag: fmtBaseText(selBucket?.nov.air), sub: `Across ${filtered.length} State(s) (${unitShort})`, cls: "neu", boxCls: "kpi-air" },
+    { title: `Vi ${baseType.toUpperCase()} Share`, val: sVi, shareTag: fmtBaseText(selBucket?.nov.vi), sub: `Across ${filtered.length} State(s) (${unitShort})`, cls: "neu", boxCls: "kpi-vi" }
+  ];
+  document.getElementById('kpiStrip').innerHTML = kpiCards.map(k => `
+    <div class="kpi-box ${k.boxCls}">
+      <div class="kpi-title">${k.title}</div>
+      <div class="kpi-val"><span>${k.val}</span><span class="kpi-share-tag">${k.shareTag}</span></div>
+      <div class="kpi-sub ${k.cls}">${k.sub}</div>
+    </div>
+  `).join('');
+
+  const bUp = baseType.toUpperCase();
+  document.getElementById('tableHead').innerHTML = `
+    <tr>
+      <th>State / UT (Sorted by Opportunity)</th>
+      <th class="grp-mnp">Tele-density (%)</th>
+      <th class="grp-mnp">Visual Bar</th>
+      <th class="grp-ind-sub">Unserved Opp (%)</th>
+      <th class="grp-jio">Jio ${bUp} Share</th>
+      <th class="grp-air">Airtel ${bUp} Share</th>
+      <th class="grp-vi">Vi ${bUp} Share</th>
+      <th class="grp-gov">Market Tier</th>
+    </tr>
+  `;
+
+  let html = "";
+  const snapRows = [];
+  if (filtered.length === 0) {
+    document.getElementById('tableBody').innerHTML = `<tr class="empty-row"><td colspan="8">No States or Circles matched "${searchRaw}".</td></tr>`;
+    renderSnapshot = { mode: "td", baseType, unitShort, headingText, subMetaText, kpiCards, pieInfo, rows: [] };
+    return;
+  }
+
+  const allB = sumBuckets(allItems.map(x => x.bucket));
+  const panCells = [
+    { cls: "", html: "96.33%", text: "96.33%" },
+    { cls: "", html: `<div class="td-bar-bg"><div class="td-bar-fill" style="width:${(96.33/220*100).toFixed(1)}%;background:#0b1b3f;"></div></div>`, text: "96.3% / 215%" },
+    { cls: "", html: "3.67%", text: "3.67%" },
+    { cls: "", html: (allB.nov.jio/allB.nov.tot*100).toFixed(1) + "%", text: (allB.nov.jio/allB.nov.tot*100).toFixed(1) + "%" },
+    { cls: "", html: (allB.nov.air/allB.nov.tot*100).toFixed(1) + "%", text: (allB.nov.air/allB.nov.tot*100).toFixed(1) + "%" },
+    { cls: "", html: (allB.nov.vi /allB.nov.tot*100).toFixed(1) + "%", text: (allB.nov.vi /allB.nov.tot*100).toFixed(1) + "%" },
+    { cls: "", html: "National Avg", text: "National Avg" }
+  ];
+  html += `<tr class="pan-row"><td class="name-cell">INDIA BENCHMARK</td>${panCells.map(c=>`<td class="${c.cls}">${c.html}</td>`).join('')}</tr>`;
+  snapRows.push({ type: "pan", label: "INDIA BENCHMARK", cells: panCells });
+
+  filtered.forEach(it => {
+    const barColor = it.td < 80 ? "#dc2626" : (it.td < 100 ? "#f59e0b" : (it.td < 130 ? "#047857" : "#1d4ed8"));
+    const barPct = Math.min(100, (it.td / 220) * 100).toFixed(1);
+    const oppCls = it.td < 80 ? "top3" : "";
+    const tdCls = it.td >= 150 ? "bot3" : (it.td < 75 ? "top3" : "");
+    const oppTxt = it.opp > 0 ? `${it.opp.toFixed(2)}%` : "Saturated";
+
+    const cells = [
+      { cls: tdCls, html: it.td.toFixed(2) + "%", text: it.td.toFixed(2) + "%" },
+      { cls: "", html: `<div class="td-bar-bg"><div class="td-bar-fill" style="width:${barPct}%;background:${barColor};"></div></div>`, text: it.td.toFixed(1) + "%" },
+      { cls: oppCls, html: oppTxt, text: oppTxt },
+      { cls: "", html: it.jioShare.toFixed(1) + "%", text: it.jioShare.toFixed(1) + "%" },
+      { cls: "", html: it.airShare.toFixed(1) + "%", text: it.airShare.toFixed(1) + "%" },
+      { cls: "", html: it.viShare.toFixed(1)  + "%", text: it.viShare.toFixed(1)  + "%" },
+      { cls: "", html: it.status, text: it.status }
+    ];
+    html += `<tr class="data-row" onclick="openDetail('${it.name.replace(/'/g,"\\'")}','state')">
+      <td class="name-cell">${it.name}<span class="sub-tag">${it.zone} • Circle: ${it.circle}</span></td>
+      ${cells.map(c=>`<td class="${c.cls}">${c.html}</td>`).join('')}
+    </tr>`;
+    snapRows.push({ type: "data", label: it.name, subTag: `${it.zone} • ${it.circle}`, cells });
+  });
+
+  document.getElementById('tableBody').innerHTML = html;
+  renderSnapshot = { mode: "td", baseType, unitShort, headingText, subMetaText, kpiCards, pieInfo, rows: snapRows };
+}
+
 /* =====================================================================
-   5. EXACT HIGH-DPI SCREENSHOT GENERATOR (100% OFFLINE PNG PICTURE)
+   6. HIGH-DPI SCREENSHOT GENERATOR (20-COL BIFURCATED TABLE + 6 KPIS + 2 PIE CHARTS)
    ===================================================================== */
+function drawCanvasDonut(ctx, cx, cy, r, lineW, slices, centerTop, centerBottom, fontFam) {
+  const total = slices.reduce((a, s) => a + Math.max(0, s.val), 0);
+  let start = -Math.PI / 2;
+  if (total <= 0) {
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = lineW; ctx.stroke();
+  } else {
+    slices.forEach(s => {
+      const ang = (Math.max(0, s.val) / total) * Math.PI * 2;
+      if (ang > 0.005) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, start, start + ang);
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = lineW;
+        ctx.stroke();
+      }
+      start += ang;
+    });
+  }
+  ctx.fillStyle = "#0b1b3f";
+  ctx.font = `800 15.5px ${fontFam}`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(centerTop, cx, cy - 6);
+  ctx.fillStyle = "#64748b";
+  ctx.font = `700 9.5px ${fontFam}`;
+  ctx.fillText(centerBottom, cx, cy + 10);
+}
+
 function buildScreenshotCanvas() {
   const snap = renderSnapshot;
   if (!snap) return null;
 
-  const dpr = 2.5; // Razor-sharp retina output
-  const pad = 22;
-  const nameColW = snap.view === "state" ? 210 : 165;
-  const colWidths = [
-    nameColW,
-    78, 66,          // Jio Base, Share
-    76, 76,          // Jio Abs, %
-    76, 76,          // Pvt Abs, %
-    76, 76,          // Govt Abs, %
-    82, 76, 76       // Industry Base, Abs, %
-  ];
+  const dpr = 2.0; // Sharp retina output safely within all mobile browser canvas limits
+  const pad = 20;
+  const fontFam = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+
+  let colWidths;
+  if (snap.mode === "mobility") {
+    const nameW = snap.view === "state" ? 210 : 165;
+    colWidths = [
+      nameW,
+      74, 54, 68, 68,   // Jio: Base, Share, Abs, %
+      74, 54, 68, 68,   // Airtel: Base, Share, Abs, %
+      72, 54, 68, 68,   // Vi: Base, Share, Abs, %
+      68, 54, 66, 68,   // Govt: Base, Share, Abs, %
+      80, 68, 68        // Industry: Base, Abs, %
+    ];
+  } else if (snap.mode === "mnp") {
+    colWidths = [185, 90, 115, 115, 110, 110, 120, 120];
+  } else {
+    colWidths = [225, 105, 110, 115, 100, 100, 100, 140];
+  }
+
   const tableW = colWidths.reduce((a, b) => a + b, 0);
   const W = tableW + pad * 2;
 
-  const headerH = 74;
-  const kpiH = 66;
-  const tblHeadH1 = 26;
+  const heroH = 82;
+  const kpiH = 68;
+  const chartsH = 196;
+  const tblHeadH1 = snap.mode === "mobility" ? 26 : 0;
   const tblHeadH2 = 34;
   const rowHeights = snap.rows.map(r => {
-    if (r.type === "zone") return 26;
-    if (r.type === "pan" || r.type === "subtotal") return 30;
-    return snap.view === "state" ? 31 : 27;
+    if (r.type === "zone") return 25;
+    if (r.type === "pan" || r.type === "subtotal") return 29;
+    return r.subTag ? 30 : 26;
   });
   const totalRowsH = rowHeights.reduce((a, b) => a + b, 0);
   const footerH = 34;
-  const H = pad + headerH + 10 + kpiH + 12 + tblHeadH1 + tblHeadH2 + totalRowsH + footerH + pad;
+  const H = pad + heroH + 10 + kpiH + 12 + chartsH + 12 + tblHeadH1 + tblHeadH2 + totalRowsH + footerH + pad;
 
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(W * dpr);
@@ -1107,263 +1962,280 @@ function buildScreenshotCanvas() {
   const ctx = canvas.getContext('2d');
   ctx.scale(dpr, dpr);
 
-  const fontFam = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
-
-  // Background
-  ctx.fillStyle = "#f1f5f9";
+  ctx.fillStyle = "#eef2f7";
   ctx.fillRect(0, 0, W, H);
 
-  // Outer Card Helper
-  const drawRoundRect = (x, y, w, h, r, fill, stroke) => {
-    ctx.beginPath();
-    ctx.roundRect(x, y, w, h, r);
+  const drawRR = (x, y, w, h, r, fill, stroke) => {
+    ctx.beginPath(); ctx.roundRect(x, y, w, h, r);
     if (fill) { ctx.fillStyle = fill; ctx.fill(); }
     if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
   };
 
-  // 1. Header Card
+  // 1. Flagship Hero Banner
   let y = pad;
-  drawRoundRect(pad, y, tableW, headerH, 10, "#ffffff", "#cbd5e1");
-  ctx.fillStyle = "#0f172a";
-  ctx.font = `800 21px ${fontFam}`;
+  const grad = ctx.createLinearGradient(pad, y, pad + tableW, y + heroH);
+  grad.addColorStop(0, "#0b1b3f");
+  grad.addColorStop(0.6, "#172e6b");
+  grad.addColorStop(1, "#1e3a8a");
+  drawRR(pad, y, tableW, heroH, 10, grad, null);
+  ctx.fillStyle = "#f59e0b";
+  ctx.fillRect(pad + 4, y + heroH - 4, tableW - 8, 4);
+
   ctx.textAlign = "left";
   ctx.textBaseline = "middle";
-  ctx.fillText(snap.headingText, pad + 16, y + 26);
+  ctx.fillStyle = "#fcd34d";
+  ctx.font = `800 10px ${fontFam}`;
+  const bBadgeTxt = getBaseType() === "vlr" ? "VLR BASE (ACTIVE PEAK)" : "CMS BASE (REPORTED)";
+  ctx.fillText(`CORE MOBILITY BUSINESS INTELLIGENCE • MOM EDITION • ${bBadgeTxt}`, pad + 18, y + 18);
 
-  ctx.fillStyle = "#475569";
-  ctx.font = `600 12.5px ${fontFam}`;
-  ctx.fillText(snap.subMetaText, pad + 16, y + 52);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `800 21px ${fontFam}`;
+  ctx.fillText(snap.headingText, pad + 18, y + 42);
 
-  // Legend on right side of Header
-  const legY = y + 52;
-  let lx = pad + tableW - 16;
-  ctx.textAlign = "right";
-  ctx.fillStyle = "#334155";
+  ctx.fillStyle = "#cbd5e1";
   ctx.font = `600 12px ${fontFam}`;
-  const botTxt = "Bot 3 (▼ only if degrowth)";
-  ctx.fillText(botTxt, lx, legY);
-  lx -= ctx.measureText(botTxt).width + 6;
-  ctx.fillStyle = "#fee2e2"; ctx.fillRect(lx - 11, legY - 6, 11, 11);
-  ctx.strokeStyle = "#fca5a5"; ctx.strokeRect(lx - 11, legY - 6, 11, 11);
-  lx -= 22;
+  ctx.fillText(snap.subMetaText, pad + 18, y + 65);
 
-  const topTxt = "Top 3";
-  ctx.fillStyle = "#334155";
-  ctx.fillText(topTxt, lx, legY);
-  lx -= ctx.measureText(topTxt).width + 6;
-  ctx.fillStyle = "#dcfce7"; ctx.fillRect(lx - 11, legY - 6, 11, 11);
-  ctx.strokeStyle = "#86efac"; ctx.strokeRect(lx - 11, legY - 6, 11, 11);
+  let lx = pad + tableW - 18;
+  ctx.textAlign = "right";
+  ctx.fillStyle = "#f8fafc";
+  ctx.font = `600 11.5px ${fontFam}`;
+  const bTxt = "Bot 3 (▼ only if degrowth)";
+  ctx.fillText(bTxt, lx, y + 65);
+  lx -= ctx.measureText(bTxt).width + 6;
+  ctx.fillStyle = "#f87171"; ctx.fillRect(lx - 10, y + 60, 10, 10);
+  lx -= 20;
+  const tTxt = "Top 3";
+  ctx.fillStyle = "#f8fafc"; ctx.fillText(tTxt, lx, y + 65);
+  lx -= ctx.measureText(tTxt).width + 6;
+  ctx.fillStyle = "#4ade80"; ctx.fillRect(lx - 10, y + 60, 10, 10);
 
   // 2. KPI Strip
-  y += headerH + 10;
+  y += heroH + 10;
   const gap = 8;
   const kw = (tableW - gap * (snap.kpiCards.length - 1)) / snap.kpiCards.length;
-  const kpiBorders = { "kpi-ind": "#4338ca", "kpi-jio": "#1e3a8a", "kpi-pvt": "#166534", "kpi-gov": "#991b1b" };
-  snap.kpiCards.forEach((k, idx) => {
-    const kx = pad + idx * (kw + gap);
-    drawRoundRect(kx, y, kw, kpiH, 8, k.boxCls === "kpi-ind" ? "#fafbff" : "#ffffff", "#e2e8f0");
-    ctx.fillStyle = kpiBorders[k.boxCls] || "#94a3b8";
-    ctx.fillRect(kx + 1, y, kw - 2, 3);
-
+  const kpiTopColors = { "kpi-ind": "#0b1b3f", "kpi-jio": "#1d4ed8", "kpi-air": "#dc2626", "kpi-vi": "#f59e0b", "kpi-gov": "#475569", "kpi-mnp": "#0f766e" };
+  snap.kpiCards.forEach((k, i) => {
+    const kx = pad + i * (kw + gap);
+    drawRR(kx, y, kw, kpiH, 8, k.boxCls === "kpi-mnp" ? "#f0fdfa" : "#ffffff", "#e2e8f0");
+    ctx.fillStyle = kpiTopColors[k.boxCls] || "#94a3b8";
+    ctx.fillRect(kx + 2, y, kw - 4, 3.5);
     ctx.textAlign = "left";
-    ctx.fillStyle = "#64748b";
-    ctx.font = `700 10px ${fontFam}`;
-    ctx.fillText(k.title.toUpperCase(), kx + 10, y + 17);
-
-    ctx.fillStyle = "#0f172a";
-    ctx.font = `800 16px ${fontFam}`;
+    ctx.fillStyle = "#64748b"; ctx.font = `800 9.5px ${fontFam}`;
+    ctx.fillText(k.title.toUpperCase(), kx + 10, y + 16);
+    ctx.fillStyle = "#0f172a"; ctx.font = `800 15.5px ${fontFam}`;
     ctx.fillText(k.val, kx + 10, y + 37);
-
-    ctx.fillStyle = k.cls === "pos" ? "#166534" : (k.cls === "neg" ? "#991b1b" : "#64748b");
-    ctx.font = `700 11px ${fontFam}`;
-    ctx.fillText(k.sub, kx + 10, y + 54);
+    if (k.shareTag) {
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#1e3a8a"; ctx.font = `800 12px ${fontFam}`;
+      ctx.fillText(k.shareTag, kx + kw - 10, y + 37);
+    }
+    ctx.textAlign = "left";
+    ctx.fillStyle = k.cls === "pos" ? "#166534" : (k.cls === "neg" ? "#991b1b" : "#475569");
+    ctx.font = `700 10.5px ${fontFam}`;
+    ctx.fillText(k.sub, kx + 10, y + 55);
   });
 
-  // 3. Main Table Card
+  // 3. Pie Charts Card
   y += kpiH + 12;
-  const tblCardH = tblHeadH1 + tblHeadH2 + totalRowsH + footerH;
-  drawRoundRect(pad, y, tableW, tblCardH, 10, "#ffffff", "#cbd5e1");
+  drawRR(pad, y, tableW, chartsH, 10, "#ffffff", "#cbd5e1");
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#0b1b3f";
+  ctx.font = `800 13.5px ${fontFam}`;
+  ctx.fillText(snap.pieInfo.heading.replace("📊 ", ""), pad + 16, y + 20);
+  ctx.fillStyle = "#e2e8f0";
+  ctx.fillRect(pad + 12, y + 34, tableW - 24, 1);
 
-  // Column x offsets
+  const pGap = 14;
+  const pw = (tableW - 32 - pGap) / 2;
+  snap.pieInfo.specs.forEach((sp, idx) => {
+    const px = pad + 16 + idx * (pw + pGap);
+    const py = y + 44;
+    const ph = chartsH - 54;
+    drawRR(px, py, pw, ph, 8, "#f8fafc", "#e2e8f0");
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#0f172a"; ctx.font = `800 12px ${fontFam}`;
+    ctx.fillText(sp.title, px + 12, py + 16);
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#64748b"; ctx.font = `600 10.5px ${fontFam}`;
+    ctx.fillText(sp.subtitle, px + pw - 12, py + 16);
+
+    const dcx = px + 84, dcy = py + 84;
+    drawCanvasDonut(ctx, dcx, dcy, 44, 21, sp.slices, sp.centerTop, sp.centerBottom, fontFam);
+
+    const total = sp.slices.reduce((a, s) => a + Math.max(0, s.val), 0);
+    const lx0 = px + 160, lw = pw - 176;
+    const stepY = Math.min(26, (ph - 32) / Math.max(sp.slices.length, 1));
+    sp.slices.forEach((sl, si) => {
+      const ly = py + 40 + si * stepY;
+      ctx.fillStyle = sl.color;
+      ctx.fillRect(lx0, ly - 4, 9, 9);
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#1e293b"; ctx.font = `700 11px ${fontFam}`;
+      ctx.fillText(sl.label, lx0 + 15, ly + 1);
+      const pct = total > 0 ? (sl.val / total * 100).toFixed(1) + "%" : "0.0%";
+      const valStr = sp.valFormatter ? sp.valFormatter(sl.val) : fmtBaseText(sl.val) + " " + snap.unitShort;
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#0f172a"; ctx.font = `800 11px ${fontFam}`;
+      ctx.fillText(`${pct} (${valStr})`, lx0 + lw, ly + 1);
+    });
+  });
+
+  // 4. Table Card
+  y += chartsH + 12;
+  const tblH = tblHeadH1 + tblHeadH2 + totalRowsH + footerH;
+  drawRR(pad, y, tableW, tblH, 10, "#ffffff", "#cbd5e1");
+
   const colX = [pad];
   for (let i = 0; i < colWidths.length; i++) colX.push(colX[i] + colWidths[i]);
 
-  // Table Header Row 1 (Groups)
-  const groups = [
-    { start: 0, span: 1, label: snap.view === "circle" ? "Circle / Region" : "State / UT", bg: "#f8fafc", fg: "#0f172a", fullH: true },
-    { start: 1, span: 2, label: "JIO (NOV-26)", bg: "#eff6ff", fg: "#1e3a8a" },
-    { start: 3, span: 2, label: `JIO ${snap.pTag.toUpperCase()}`, bg: "#eff6ff", fg: "#1e3a8a" },
-    { start: 5, span: 2, label: `PVT OTH ${snap.pTag.toUpperCase()}`, bg: "#f0fdf4", fg: "#166534" },
-    { start: 7, span: 2, label: `GOVT ${snap.pTag.toUpperCase()}`, bg: "#fef2f2", fg: "#991b1b" },
-    { start: 9, span: 3, label: "INDUSTRY (JIO+OTH+GOVT)", bg: "#eef2ff", fg: "#312e81", indSep: true }
-  ];
+  if (snap.mode === "mobility") {
+    const bUp = snap.baseType.toUpperCase();
+    const groups = [
+      { start: 0,  span: 1, label: snap.view === "circle" ? "Circle / LSA" : "State / UT", bg: "#0b1b3f", fg: "#ffffff", fullH: true },
+      { start: 1,  span: 4, label: `RELIANCE JIO (${bUp})`,        bg: "#dbeafe", fg: "#0b1b3f" },
+      { start: 5,  span: 4, label: `BHARTI AIRTEL (${bUp})`,       bg: "#fee2e2", fg: "#991b1b", grpSep: true },
+      { start: 9,  span: 4, label: `VI / VODAFONE IDEA (${bUp})`,  bg: "#fef3c7", fg: "#92400e", grpSep: true },
+      { start: 13, span: 4, label: `GOVT / BSNL+MTNL (${bUp})`,    bg: "#e2e8f0", fg: "#1e293b", grpSep: true },
+      { start: 17, span: 3, label: `TOTAL INDUSTRY (${bUp})`,      bg: "#0b1b3f", fg: "#fcd34d", indSep: true }
+    ];
+    groups.forEach(g => {
+      const gx = colX[g.start], gw = colX[g.start + g.span] - gx;
+      const gh = g.fullH ? (tblHeadH1 + tblHeadH2) : tblHeadH1;
+      ctx.fillStyle = g.bg; ctx.fillRect(gx, y, gw, gh);
+      ctx.strokeStyle = "#cbd5e1"; ctx.strokeRect(gx, y, gw, gh);
+      if (g.grpSep) { ctx.fillStyle = "#94a3b8"; ctx.fillRect(gx, y, 2, tblHeadH1 + tblHeadH2); }
+      if (g.indSep) { ctx.fillStyle = "#f59e0b"; ctx.fillRect(gx, y, 2, tblHeadH1 + tblHeadH2); }
+      ctx.fillStyle = g.fg; ctx.font = `800 10.5px ${fontFam}`;
+      ctx.textAlign = g.fullH ? "left" : "center";
+      ctx.fillText(g.label, g.fullH ? gx + 10 : gx + gw / 2, y + gh / 2);
+    });
 
-  groups.forEach(g => {
-    const gx = colX[g.start];
-    const gw = colX[g.start + g.span] - gx;
-    const gh = g.fullH ? (tblHeadH1 + tblHeadH2) : tblHeadH1;
-    ctx.fillStyle = g.bg;
-    ctx.fillRect(gx, y, gw, gh);
-    ctx.strokeStyle = "#cbd5e1";
-    ctx.lineWidth = 1;
-    ctx.strokeRect(gx, y, gw, gh);
-    if (g.indSep) {
-      ctx.fillStyle = "#818cf8";
-      ctx.fillRect(gx, y, 2, tblHeadH1 + tblHeadH2);
-    }
-    ctx.fillStyle = g.fg;
-    ctx.font = `800 10.5px ${fontFam}`;
-    ctx.textAlign = g.fullH ? "left" : "center";
-    ctx.fillText(g.label, g.fullH ? gx + 10 : gx + gw / 2, y + gh / 2);
-  });
+    const opMeta = [
+      { start: 1,  bg: "#dbeafe", fg: "#0b1b3f" },
+      { start: 5,  bg: "#fee2e2", fg: "#991b1b" },
+      { start: 9,  bg: "#fef3c7", fg: "#92400e" },
+      { start: 13, bg: "#e2e8f0", fg: "#1e293b" }
+    ];
+    const subCols = [];
+    opMeta.forEach(om => {
+      subCols.push(
+        { idx: om.start,     l1: "Base",    l2: `(${snap.unitShort})`, bg: om.bg, fg: om.fg },
+        { idx: om.start + 1, l1: "Share",   l2: "(%)",                 bg: om.bg, fg: om.fg },
+        { idx: om.start + 2, l1: "MoM Abs", l2: `(${snap.unitShort})`, bg: om.bg, fg: om.fg },
+        { idx: om.start + 3, l1: "MoM",     l2: "(%)",                 bg: om.bg, fg: om.fg }
+      );
+    });
+    subCols.push(
+      { idx: 17, l1: "Base",    l2: `(${snap.unitShort})`, bg: "#1e293b", fg: "#ffffff" },
+      { idx: 18, l1: "MoM Abs", l2: `(${snap.unitShort})`, bg: "#1e293b", fg: "#ffffff" },
+      { idx: 19, l1: "MoM",     l2: "(%)",                 bg: "#1e293b", fg: "#ffffff" }
+    );
+    const hy2 = y + tblHeadH1;
+    subCols.forEach(sc => {
+      const cx = colX[sc.idx], cw = colWidths[sc.idx];
+      ctx.fillStyle = sc.bg; ctx.fillRect(cx, hy2, cw, tblHeadH2);
+      ctx.strokeStyle = "#cbd5e1"; ctx.strokeRect(cx, hy2, cw, tblHeadH2);
+      ctx.fillStyle = sc.fg; ctx.font = `800 10px ${fontFam}`; ctx.textAlign = "right";
+      ctx.fillText(sc.l1, cx + cw - 5, hy2 + 11);
+      ctx.font = `600 9px ${fontFam}`;
+      ctx.fillText(sc.l2, cx + cw - 5, hy2 + 24);
+    });
+  } else {
+    const bUp = getBaseType().toUpperCase();
+    const hdrs = snap.mode === "mnp"
+      ? ["Circle / LSA", "TRAI Zone", `Oct-26 (${snap.unitShort})`, `Nov-26 (${snap.unitShort})`, `MoM Abs (${snap.unitShort})`, "MoM %", "India Share %", "MNP % Mob Base"]
+      : ["State / UT", "Tele-density %", "Benchmark", "Unserved Opp %", `Jio ${bUp} %`, `Airtel ${bUp} %`, `Vi ${bUp} %`, "Market Tier"];
+    hdrs.forEach((h, i) => {
+      ctx.fillStyle = i === 0 ? "#0b1b3f" : "#1e293b";
+      ctx.fillRect(colX[i], y, colWidths[i], tblHeadH2);
+      ctx.strokeStyle = "#334155"; ctx.strokeRect(colX[i], y, colWidths[i], tblHeadH2);
+      ctx.fillStyle = i === 0 ? "#fcd34d" : "#ffffff";
+      ctx.font = `800 10px ${fontFam}`;
+      ctx.textAlign = i === 0 ? "left" : "right";
+      ctx.fillText(h, i === 0 ? colX[i] + 10 : colX[i] + colWidths[i] - 7, y + tblHeadH2 / 2);
+    });
+  }
 
-  // Table Header Row 2 (Sub-columns)
-  const subCols = [
-    { idx: 1, l1: "Base", l2: `(${snap.absUnit})`, bg: "#eff6ff", fg: "#1e3a8a" },
-    { idx: 2, l1: "Share", l2: "(%)", bg: "#eff6ff", fg: "#1e3a8a" },
-    { idx: 3, l1: "Abs", l2: `(${snap.absUnit})`, bg: "#eff6ff", fg: "#1e3a8a" },
-    { idx: 4, l1: "Growth", l2: "(%)", bg: "#eff6ff", fg: "#1e3a8a" },
-    { idx: 5, l1: "Abs", l2: `(${snap.absUnit})`, bg: "#f0fdf4", fg: "#166534" },
-    { idx: 6, l1: "Growth", l2: "(%)", bg: "#f0fdf4", fg: "#166534" },
-    { idx: 7, l1: "Abs", l2: `(${snap.absUnit})`, bg: "#fef2f2", fg: "#991b1b" },
-    { idx: 8, l1: "Growth", l2: "(%)", bg: "#fef2f2", fg: "#991b1b" },
-    { idx: 9, l1: "Base", l2: `(${snap.absUnit})`, bg: "#eef2ff", fg: "#312e81" },
-    { idx: 10, l1: "Abs", l2: `(${snap.absUnit})`, bg: "#eef2ff", fg: "#312e81" },
-    { idx: 11, l1: "Growth", l2: "(%)", bg: "#eef2ff", fg: "#312e81" }
-  ];
-  const hy2 = y + tblHeadH1;
-  subCols.forEach(sc => {
-    const cx = colX[sc.idx], cw = colWidths[sc.idx];
-    ctx.fillStyle = sc.bg;
-    ctx.fillRect(cx, hy2, cw, tblHeadH2);
-    ctx.strokeStyle = "#cbd5e1";
-    ctx.strokeRect(cx, hy2, cw, tblHeadH2);
-    ctx.fillStyle = sc.fg;
-    ctx.font = `800 10.5px ${fontFam}`;
-    ctx.textAlign = "right";
-    ctx.fillText(sc.l1, cx + cw - 7, hy2 + 11);
-    ctx.font = `600 9.5px ${fontFam}`;
-    ctx.fillText(sc.l2, cx + cw - 7, hy2 + 24);
-  });
-
-  // Heavy border below header
-  ctx.fillStyle = "#64748b";
-  ctx.fillRect(pad, hy2 + tblHeadH2 - 2, tableW, 2);
-
-  // Table Rows
-  let ry = hy2 + tblHeadH2;
+  let ry = y + tblHeadH1 + tblHeadH2;
   snap.rows.forEach((row, rIdx) => {
     const rh = rowHeights[rIdx];
-
     if (row.type === "zone") {
-      ctx.fillStyle = "#fef9c3";
-      ctx.fillRect(pad, ry, tableW, rh);
-      ctx.fillStyle = "#fde047";
-      ctx.fillRect(pad, ry + rh - 1, tableW, 1);
-      ctx.fillStyle = "#713f12";
-      ctx.font = `800 11.5px ${fontFam}`;
-      ctx.textAlign = "left";
+      ctx.fillStyle = "#fef3c7"; ctx.fillRect(pad, ry, tableW, rh);
+      ctx.fillStyle = "#f59e0b"; ctx.fillRect(pad, ry + rh - 1, tableW, 1);
+      ctx.fillStyle = "#78350f"; ctx.font = `800 11px ${fontFam}`; ctx.textAlign = "left";
       ctx.fillText(row.label.toUpperCase(), pad + 10, ry + rh / 2 + 1);
-      ry += rh;
-      return;
+      ry += rh; return;
     }
 
     const rowBg = row.type === "pan" ? "#dbeafe" : (row.type === "subtotal" ? "#e0ecff" : "#ffffff");
-    const isBoldRow = (row.type === "pan" || row.type === "subtotal");
-    ctx.fillStyle = rowBg;
-    ctx.fillRect(pad, ry, tableW, rh);
+    const isBold = (row.type === "pan" || row.type === "subtotal");
+    ctx.fillStyle = rowBg; ctx.fillRect(pad, ry, tableW, rh);
 
-    // Name Cell
     ctx.textAlign = "left";
     ctx.fillStyle = "#0f172a";
     if (row.subTag) {
-      ctx.font = `700 11.5px ${fontFam}`;
-      const displayName = row.label.length > 29 ? row.label.slice(0, 27) + "…" : row.label;
-      ctx.fillText(displayName, pad + 10, ry + 11);
-      ctx.fillStyle = "#64748b";
-      ctx.font = `600 9px ${fontFam}`;
-      ctx.fillText(row.subTag, pad + 10, ry + 23);
+      ctx.font = `700 11px ${fontFam}`;
+      const dn = row.label.length > 29 ? row.label.slice(0, 27) + "…" : row.label;
+      ctx.fillText(dn, pad + 9, ry + 10.5);
+      ctx.fillStyle = "#64748b"; ctx.font = `600 8.5px ${fontFam}`;
+      ctx.fillText(row.subTag, pad + 9, ry + 22);
     } else {
-      ctx.font = `${isBoldRow ? '800' : '700'} 12px ${fontFam}`;
-      ctx.fillText(row.label, pad + 10, ry + rh / 2 + 1);
+      ctx.font = `${isBold ? '800' : '700'} 11.2px ${fontFam}`;
+      const dn = row.label.length > 30 ? row.label.slice(0, 28) + "…" : row.label;
+      ctx.fillText(dn, pad + 9, ry + rh / 2 + 1);
     }
 
-    // Vertical divider after Name col
-    ctx.fillStyle = "#cbd5e1";
-    ctx.fillRect(colX[1] - 1, ry, 1.5, rh);
+    ctx.fillStyle = "#cbd5e1"; ctx.fillRect(colX[1] - 1, ry, 1.5, rh);
 
-    // Data Cells
     row.cells.forEach((c, ci) => {
-      const cx = colX[ci + 1];
-      const cw = colWidths[ci + 1];
-
-      // Top 3 / Bot 3 background
-      let fg = "#0f172a";
-      let bold = isBoldRow;
+      const cx = colX[ci + 1], cw = colWidths[ci + 1];
+      let fg = "#0f172a", bold = isBold;
       if (c.cls.includes("top3")) {
-        ctx.fillStyle = "#dcfce7";
-        ctx.fillRect(cx, ry, cw, rh);
+        ctx.fillStyle = "#dcfce7"; ctx.fillRect(cx, ry, cw, rh);
         fg = "#166534"; bold = true;
       } else if (c.cls.includes("bot3")) {
-        ctx.fillStyle = "#fee2e2";
-        ctx.fillRect(cx, ry, cw, rh);
+        ctx.fillStyle = "#fee2e2"; ctx.fillRect(cx, ry, cw, rh);
         fg = "#991b1b"; bold = true;
-      } else if (c.text === "—") {
-        fg = "#94a3b8";
       }
-
-      // Industry divider line
-      if (c.indStart) {
-        ctx.fillStyle = "#a5b4fc";
-        ctx.fillRect(cx, ry, 2, rh);
-      } else {
-        ctx.fillStyle = "#f1f5f9";
-        ctx.fillRect(cx, ry, 1, rh);
-      }
+      if (c.indSep) { ctx.fillStyle = "#f59e0b"; ctx.fillRect(cx, ry, 2, rh); }
+      else if (c.grpSep) { ctx.fillStyle = "#94a3b8"; ctx.fillRect(cx, ry, 2, rh); }
+      else { ctx.fillStyle = "#f1f5f9"; ctx.fillRect(cx, ry, 1, rh); }
 
       ctx.textAlign = "right";
-      ctx.font = `${bold ? '800' : '600'} 11.5px ${fontFam}`;
+      ctx.font = `${bold ? '800' : '600'} 10.6px ${fontFam}`;
       if (c.tri) {
         ctx.fillStyle = c.triType === "up" ? "#15803d" : "#dc2626";
-        ctx.font = `800 9.5px ${fontFam}`;
-        ctx.fillText(c.tri, cx + cw - 6, ry + rh / 2 + 1);
-        const triW = ctx.measureText(c.tri).width + 2;
-        ctx.fillStyle = fg;
-        ctx.font = `${bold ? '800' : '600'} 11.5px ${fontFam}`;
-        ctx.fillText(c.text, cx + cw - 6 - triW, ry + rh / 2 + 1);
+        ctx.font = `800 8.5px ${fontFam}`;
+        ctx.fillText(c.tri, cx + cw - 4.5, ry + rh / 2 + 1);
+        const tw = ctx.measureText(c.tri).width + 1.5;
+        ctx.fillStyle = fg; ctx.font = `${bold ? '800' : '600'} 10.6px ${fontFam}`;
+        ctx.fillText(c.text, cx + cw - 4.5 - tw, ry + rh / 2 + 1);
       } else {
         ctx.fillStyle = fg;
-        ctx.fillText(c.text, cx + cw - 7, ry + rh / 2 + 1);
+        ctx.fillText(c.text, cx + cw - 5, ry + rh / 2 + 1);
       }
     });
 
-    // Row Borders
     if (row.type === "pan") {
-      ctx.fillStyle = "#1e3a8a";
-      ctx.fillRect(pad, ry, tableW, 2);
-      ctx.fillRect(pad, ry + rh - 2, tableW, 2);
+      ctx.fillStyle = "#0b1b3f";
+      ctx.fillRect(pad, ry, tableW, 2); ctx.fillRect(pad, ry + rh - 2, tableW, 2);
     } else if (row.type === "subtotal") {
-      ctx.fillStyle = "#93c5fd";
-      ctx.fillRect(pad, ry, tableW, 1);
-      ctx.fillStyle = "#60a5fa";
-      ctx.fillRect(pad, ry + rh - 2, tableW, 2);
+      ctx.fillStyle = "#3b82f6"; ctx.fillRect(pad, ry + rh - 2, tableW, 2);
     } else {
-      ctx.fillStyle = "#e2e8f0";
-      ctx.fillRect(pad, ry + rh - 1, tableW, 1);
+      ctx.fillStyle = "#e2e8f0"; ctx.fillRect(pad, ry + rh - 1, tableW, 1);
     }
-
     ry += rh;
   });
 
   // Footer
-  ctx.fillStyle = "#f8fafc";
-  ctx.fillRect(pad, ry, tableW, footerH);
-  ctx.fillStyle = "#64748b";
-  ctx.font = `600 10.5px ${fontFam}`;
+  ctx.fillStyle = "#f8fafc"; ctx.fillRect(pad, ry, tableW, footerH);
+  ctx.fillStyle = "#64748b"; ctx.font = `600 10.5px ${fontFam}`;
   ctx.textAlign = "left";
-  ctx.fillText("Source: TRAI Telecom Subscription Reports (Nov-25 & Nov-26)", pad + 12, ry + footerH / 2 + 1);
+  ctx.fillText("Source: TRAI Telecom Subscription & VLR Reports (Oct-26 & Nov-26) • MoM Analysis", pad + 12, ry + footerH / 2 + 1);
   ctx.textAlign = "right";
-  ctx.fillText("Pvt Oth = Excl. Jio/BSNL/MTNL • Govt = BSNL+MTNL • Industry = Jio + Pvt Oth + Govt", pad + tableW - 12, ry + footerH / 2 + 1);
+  ctx.fillText("Bifurcated Operators: Jio + Bharti Airtel + Vi (Vodafone Idea) + Govt (BSNL+MTNL) = Total Industry", pad + tableW - 12, ry + footerH / 2 + 1);
 
   return canvas;
 }
@@ -1371,18 +2243,15 @@ function buildScreenshotCanvas() {
 function downloadScreenshot() {
   const canvas = buildScreenshotCanvas();
   if (!canvas) return;
-  const snap = renderSnapshot;
-  const fname = `Jio_Telecom_${snap.view}_${currentTech}_${snap.pTag}_Nov26.png`;
+  const fname = `Mobility_Bifurcated_${getBaseType().toUpperCase()}_${currentSeg}_${document.getElementById('viewSelect').value}_Nov26.png`;
   canvas.toBlob((blob) => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = url;
-    a.download = fname;
-    document.body.appendChild(a);
-    a.click();
+    a.href = url; a.download = fname;
+    document.body.appendChild(a); a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    showToast("Screenshot PNG saved!");
+    showToast("Screenshot PNG downloaded!");
   }, "image/png");
 }
 
@@ -1390,137 +2259,102 @@ async function shareReport() {
   const snap = renderSnapshot;
   if (!snap) return;
   const canvas = buildScreenshotCanvas();
-  const fname = `Jio_Telecom_${snap.view}_${currentTech}_${snap.pTag}_Nov26.png`;
-
-  const pLabel = snap.period === "yoy" ? "YoY (Nov-26 vs Nov-25)" : "MoM (Nov-26 vs Oct-26)";
-  const panKpi = snap.kpiCards;
+  const fname = `Mobility_Bifurcated_${getBaseType().toUpperCase()}_${currentSeg}_${document.getElementById('viewSelect').value}_Nov26.png`;
   const summaryText = [
     `📊 ${snap.headingText}`,
-    `${snap.subMetaText}`,
-    `• ${panKpi[0].title}: ${panKpi[0].val} (${panKpi[0].sub})`,
-    `• ${panKpi[1].title}: ${panKpi[1].val} (${panKpi[1].sub})`,
-    `• ${panKpi[2].title}: ${panKpi[2].val} (${panKpi[2].sub})`,
-    `• ${panKpi[3].title}: ${panKpi[3].val} (${panKpi[3].sub})`,
-    `• ${panKpi[4].title}: ${panKpi[4].val} (${panKpi[4].sub})`
+    snap.subMetaText,
+    ...snap.kpiCards.map(k => `• ${k.title}: ${k.val} [${k.shareTag}] (${k.sub})`)
   ].join("\n");
 
-  // Try native mobile Image Share (WhatsApp / Email / Messages)
   if (canvas && navigator.canShare) {
     try {
       const blob = await new Promise(res => canvas.toBlob(res, "image/png"));
       const file = new File([blob], fname, { type: "image/png" });
       if (navigator.canShare({ files: [file] })) {
-        await navigator.share({
-          title: snap.headingText,
-          text: summaryText,
-          files: [file]
-        });
+        await navigator.share({ title: snap.headingText, text: summaryText, files: [file] });
         showToast("Screenshot shared!");
         return;
       }
-    } catch (e) {
-      if (e && e.name === "AbortError") return;
-    }
+    } catch (e) { if (e && e.name === "AbortError") return; }
   }
-
-  // Fallback 1: Native text share
   if (navigator.share) {
     try {
       await navigator.share({ title: snap.headingText, text: summaryText });
-      showToast("Summary shared!");
-      return;
-    } catch (e) {
-      if (e && e.name === "AbortError") return;
-    }
+      showToast("Summary shared!"); return;
+    } catch (e) { if (e && e.name === "AbortError") return; }
   }
-
-  // Fallback 2: Copy summary + download screenshot
-  try {
-    await navigator.clipboard.writeText(summaryText);
-    showToast("Summary copied! Also saving PNG...");
-  } catch (e) {}
+  try { await navigator.clipboard.writeText(summaryText); showToast("Summary copied & saving PNG..."); } catch(e) {}
   downloadScreenshot();
 }
 
 /* =====================================================================
-   6. ROW DETAIL MODAL & MAPPING MODAL
+   7. DRILLDOWN MODAL & MAPPING MODAL
    ===================================================================== */
 function openDetail(name, mode) {
-  let raw;
+  const seg = (currentSeg === "mnp" || currentSeg === "td") ? "mob" : currentSeg;
+  const baseType = getBaseType();
   const view = document.getElementById('viewSelect').value;
-  const period = document.getElementById('periodSelect').value;
-  if (mode === "pan") {
-    raw = sumBuckets(Object.keys(CIRCLE_DATA).map(c => getCircleNumbers(c, currentTech)));
+  let b, extraNote = "", vlrOctObj = null, vlrNovObj = null;
+
+  if (mode === "active") {
+    b = window.__lastActiveBucket;
   } else if (mode.startsWith("zone:")) {
     const z = mode.split(":")[1];
-    if (view === "state" && period === "mom") {
-      raw = sumBuckets(STATE_TO_CIRCLE.filter(s => s.zone === z).map(s => getStateNumbers(s, currentTech)));
+    const searchRaw = document.getElementById('searchInput').value.trim();
+    if (view === "circle") {
+      const cs = Object.keys(CIRCLE_MOB).filter(c => CIRCLE_ZONE[c] === z && matchesSearchCircle(c, searchRaw));
+      b = sumBuckets(cs.map(c => extractBucket(CIRCLE_MOB[c], seg, baseType, c, null)));
     } else {
-      raw = sumBuckets(Object.keys(CIRCLE_DATA).filter(c => CIRCLE_ZONE[c] === z).map(c => getCircleNumbers(c, currentTech)));
+      const sts = STATE_TO_CIRCLE.filter(s => s.zone === z && matchesSearchState(s, searchRaw));
+      b = sumBuckets(sts.map(s => extractBucket(STATE_MOB[s.state], seg, baseType, s.circle, s.state)));
     }
   } else if (mode === "circle") {
-    raw = getCircleNumbers(name, currentTech);
+    b = extractBucket(CIRCLE_MOB[name], seg, baseType, name, null);
+    vlrOctObj = getVlrPctObj(name, 0, null);
+    vlrNovObj = getVlrPctObj(name, 1, null);
+    const mnp = MNP_LSA[name];
+    extraNote = `<strong>MNP (Part 3):</strong> Nov-26 = ${(mnp[1]/1e5).toFixed(2)} Lacs (Oct-26 = ${(mnp[0]/1e5).toFixed(2)} Lacs) • <strong>Peak VLR% Overall:</strong> Oct-26 ${vlrOctObj.ov.toFixed(2)}% → Nov-26 ${vlrNovObj.ov.toFixed(2)}%`;
   } else {
-    const st = STATE_TO_CIRCLE.find(s => s.state === name);
-    raw = getStateNumbers(st, currentTech);
+    const stObj = STATE_TO_CIRCLE.find(s => s.state === name);
+    b = extractBucket(STATE_MOB[name], seg, baseType, stObj.circle, name);
+    vlrOctObj = getVlrPctObj(stObj.circle, 0, name);
+    vlrNovObj = getVlrPctObj(stObj.circle, 1, name);
+    const td = TELEDENSITY[name];
+    const opp = td < 100 ? `Unserved Opportunity: ${(100 - td).toFixed(2)}%` : `Multi-SIM / Saturated Market (≥100%)`;
+    extraNote = `<strong>Mapped Circle:</strong> ${stObj.excelCircle} • <strong>Tele-density:</strong> ${td.toFixed(2)}% (${opp}) • <strong>Circle Peak VLR%:</strong> Oct ${vlrOctObj.ov.toFixed(2)}% → Nov ${vlrNovObj.ov.toFixed(2)}%`;
   }
 
-  document.getElementById('detailTitle').textContent = `${name} - ${getTechLabel(currentTech)}`;
-  const fmtN = (obj, k) => obj ? obj[k].toLocaleString('en-IN') : '—';
-  const fmtL = (obj, k) => obj ? (obj[k]/100000).toFixed(2) + ' L' : '—';
-  const fmtChg = (k) => {
-    const prev = period === "yoy" ? raw.nov25 : raw.oct26;
-    if (!raw.nov26 || !prev) return '—';
-    const diff = raw.nov26[k] - prev[k];
-    const pct = prev[k] > 0 ? ((diff / prev[k]) * 100).toFixed(1) + '%' : '—';
-    const sign = diff > 0 ? '+' : '';
-    return `<b>${sign}${diff.toLocaleString('en-IN')}</b><br><small>${sign}${pct}</small>`;
+  document.getElementById('detailTitle').textContent = `${name} • ${baseType.toUpperCase()} (${getSegLabel(seg)})`;
+  const rowHtml = (label, oVal, nVal, vOct=null, vNov=null, bold=false, bg="") => {
+    const diff = nVal - oVal;
+    const pct = oVal > 0 ? (diff / oVal * 100).toFixed(2) + "%" : "-";
+    const shr = b.nov.tot > 0 ? (nVal / b.nov.tot * 100).toFixed(2) + "%" : "-";
+    const sgn = diff > 0 ? "+" : "";
+    const vlrCell = vlrOctObj
+      ? `<td>${vOct !== null ? vOct.toFixed(2)+'%' : '-'}<br><small style="color:#1e3a8a">${vNov !== null ? vNov.toFixed(2)+'%' : '-'}</small></td>`
+      : "";
+    return `<tr style="${bg ? 'background:'+bg+';' : ''}${bold ? 'font-weight:800;' : ''}">
+      <td>${label}</td>
+      <td>${Math.round(oVal).toLocaleString('en-IN')}<br><small style="color:#64748b">${(oVal/1e5).toFixed(2)} L</small></td>
+      <td>${Math.round(nVal).toLocaleString('en-IN')}<br><small style="color:#1e3a8a">${(nVal/1e5).toFixed(2)} L</small></td>
+      ${vlrCell}
+      <td>${shr}</td>
+      <td>${sgn}${Math.round(diff).toLocaleString('en-IN')}<br><small>${sgn}${pct}</small></td>
+    </tr>`;
   };
-  const pTag = period === "yoy" ? "YoY" : "MoM";
 
   document.getElementById('detailContent').innerHTML = `
-    <div style="font-size:12px;color:#475569;margin-bottom:8px;">
-      Exact Subscriber Breakdown (Subscribers &amp; Lacs):
-    </div>
+    ${extraNote ? `<div style="background:#fffbeb;border:1px solid #fcd34d;color:#78350f;padding:7px 10px;border-radius:8px;font-size:11.5px;margin-bottom:8px;">${extraNote}</div>` : ""}
     <table class="detail-table">
-      <thead>
-        <tr>
-          <th>Operator Group</th>
-          <th>Nov-25</th>
-          <th>Oct-26</th>
-          <th>Nov-26</th>
-          <th>${pTag} Change</th>
-        </tr>
-      </thead>
+      <thead><tr><th>Operator</th><th>Oct-26 ${baseType.toUpperCase()}</th><th>Nov-26 ${baseType.toUpperCase()}</th>${vlrOctObj ? "<th>VLR %<br><small>Oct / Nov</small></th>" : ""}<th>Share</th><th>MoM Change</th></tr></thead>
       <tbody>
-        <tr>
-          <td>Reliance Jio</td>
-          <td>${fmtN(raw.nov25,'jio')}<br><small style="color:#64748b">${fmtL(raw.nov25,'jio')}</small></td>
-          <td>${fmtN(raw.oct26,'jio')}<br><small style="color:#64748b">${fmtL(raw.oct26,'jio')}</small></td>
-          <td><b>${fmtN(raw.nov26,'jio')}</b><br><small style="color:#1e3a8a">${fmtL(raw.nov26,'jio')}</small></td>
-          <td>${fmtChg('jio')}</td>
-        </tr>
-        <tr>
-          <td>Pvt Others (Excl. Jio/BSNL/MTNL)</td>
-          <td>${fmtN(raw.nov25,'pvt')}<br><small style="color:#64748b">${fmtL(raw.nov25,'pvt')}</small></td>
-          <td>${fmtN(raw.oct26,'pvt')}<br><small style="color:#64748b">${fmtL(raw.oct26,'pvt')}</small></td>
-          <td><b>${fmtN(raw.nov26,'pvt')}</b><br><small style="color:#166534">${fmtL(raw.nov26,'pvt')}</small></td>
-          <td>${fmtChg('pvt')}</td>
-        </tr>
-        <tr>
-          <td>Govt (BSNL + MTNL)</td>
-          <td>${fmtN(raw.nov25,'govt')}<br><small style="color:#64748b">${fmtL(raw.nov25,'govt')}</small></td>
-          <td>${fmtN(raw.oct26,'govt')}<br><small style="color:#64748b">${fmtL(raw.oct26,'govt')}</small></td>
-          <td><b>${fmtN(raw.nov26,'govt')}</b><br><small style="color:#991b1b">${fmtL(raw.nov26,'govt')}</small></td>
-          <td>${fmtChg('govt')}</td>
-        </tr>
-        <tr style="background:#eef2ff;font-weight:800;">
-          <td>Industry Total (Jio+Oth+Govt)</td>
-          <td>${fmtN(raw.nov25,'tot')}<br><small>${fmtL(raw.nov25,'tot')}</small></td>
-          <td>${fmtN(raw.oct26,'tot')}<br><small>${fmtL(raw.oct26,'tot')}</small></td>
-          <td>${fmtN(raw.nov26,'tot')}<br><small style="color:#312e81">${fmtL(raw.nov26,'tot')}</small></td>
-          <td>${fmtChg('tot')}</td>
-        </tr>
+        ${rowHtml("Reliance Jio", b.oct.jio, b.nov.jio, vlrOctObj?.jio, vlrNovObj?.jio, true, "#eff6ff")}
+        ${rowHtml("Bharti Airtel", b.oct.air, b.nov.air, vlrOctObj?.air, vlrNovObj?.air, true, "#fef2f2")}
+        ${rowHtml("Vi (Vodafone Idea)", b.oct.vi, b.nov.vi, vlrOctObj?.vi, vlrNovObj?.vi, true, "#fffbeb")}
+        ${rowHtml("BSNL", b.oct.bsnl, b.nov.bsnl, vlrOctObj?.bsnl, vlrNovObj?.bsnl)}
+        ${rowHtml("MTNL", b.oct.mtnl, b.nov.mtnl, vlrOctObj?.mtnl || null, vlrNovObj?.mtnl || null)}
+        ${rowHtml("Government Total (BSNL+MTNL)", b.oct.govt, b.nov.govt, null, null, true, "#f1f5f9")}
+        ${rowHtml("Total Industry (Jio+Airtel+Vi+Govt)", b.oct.tot, b.nov.tot, vlrOctObj?.ov, vlrNovObj?.ov, true, "#dbeafe")}
       </tbody>
     </table>
   `;
@@ -1531,25 +2365,25 @@ function openMappingModal() {
   const rows = STATE_TO_CIRCLE.map(s => `
     <tr>
       <td>${s.state}</td>
-      <td style="text-align:left;">${s.excelLabel || s.circle}</td>
+      <td style="text-align:left;">${s.excelCircle}</td>
       <td style="text-align:center;">${s.zone}</td>
+      <td>${TELEDENSITY[s.state].toFixed(2)}%</td>
+      <td>${VLR_NOV[s.circle].jio.toFixed(1)}% / ${VLR_NOV[s.circle].air.toFixed(1)}% / ${VLR_NOV[s.circle].vi.toFixed(1)}%</td>
     </tr>
   `).join('');
   document.getElementById('mapContent').innerHTML = `
     <div style="font-size:12px;color:#475569;margin-bottom:8px;">
-      Official State/UT to Telecom Circle mapping (from <em>State vs Circle.xlsx</em>):
+      Official State/UT to Telecom Circle mapping (from <em>State vs Circle.xlsx</em>) with Nov-26 Tele-density &amp; VLR% (Jio / Airtel / Vi):
     </div>
     <table class="detail-table">
-      <thead><tr><th>State / UT</th><th>Telecom Circle</th><th style="text-align:center;">Zone</th></tr></thead>
+      <thead><tr><th>State / UT</th><th>Telecom Circle</th><th style="text-align:center;">Zone</th><th style="text-align:right;">Tele-density</th><th style="text-align:right;">VLR% (Jio/Air/Vi)</th></tr></thead>
       <tbody>${rows}</tbody>
     </table>
   `;
   document.getElementById('mapModal').classList.add('open');
 }
 
-function closeModal(id) {
-  document.getElementById(id).classList.remove('open');
-}
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
 function showToast(msg) {
   const t = document.getElementById('toast');
@@ -1558,7 +2392,6 @@ function showToast(msg) {
   setTimeout(() => t.classList.remove('show'), 2600);
 }
 
-// Initial Render
 render();
 </script>
 </body>
